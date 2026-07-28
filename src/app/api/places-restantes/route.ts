@@ -14,8 +14,12 @@ const BASE = 'https://www.billetweb.fr/api'
 // capacité de la salle. Pour Truffaz : 550 places au total, moins 60 vendues par
 // l'office de tourisme et 40 réservées aux invités = 450. C'est la même valeur
 // que le quota posé dans Billetweb, et les deux doivent rester alignées.
-const JAUGES: { match: string; capacity: number }[] = [
-  { match: 'truffaz', capacity: 480 },
+// `complet: true` force l'affichage « Complet » sans se soucier du compteur.
+// Utile quand Billetweb bloque la vente à un seuil différent de la capacité
+// saisie ici (ex. la jauge inclut l'office de tourisme et les invités, non
+// comptés dans les ventes en ligne).
+const JAUGES: { match: string; capacity: number; complet?: boolean }[] = [
+  { match: 'truffaz', capacity: 480, complet: true },
   { match: 'dal sasso', capacity: 450 },
   { match: 'ladyva', capacity: 450 },
   { match: 'akpe', capacity: 450 },
@@ -88,15 +92,16 @@ export async function GET() {
 
     const concerts = JAUGES.map((j) => {
       const sold = vendus.get(j.match) || 0
-      const remaining = Math.max(0, j.capacity - sold)
+      const remaining = j.complet ? 0 : Math.max(0, j.capacity - sold)
+      const soldOut = j.complet === true || remaining === 0
       return {
         match: j.match,
         capacity: j.capacity,
         sold, // à comparer avec le compteur Billetweb pour valider la mesure
         remaining,
-        soldOut: remaining === 0,
+        soldOut,
         // Le composant n'affiche le badge que si ce drapeau est vrai.
-        show: remaining === 0 || remaining <= SEUIL_AFFICHAGE,
+        show: soldOut || remaining <= SEUIL_AFFICHAGE,
       }
     })
 

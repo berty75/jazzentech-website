@@ -236,8 +236,7 @@ export default function Billetterie() {
                 <div className="flex flex-wrap gap-2">
                   {[
                     { label: '2 concerts', price: '40€', url: 'https://www.billetweb.fr/jazz-en-tech&quick=7024309' },
-                    { label: '3 concerts', price: '55€', url: 'https://www.billetweb.fr/jazz-en-tech&quick=7024311' },
-                    { label: '4 concerts', price: '65€', url: 'https://www.billetweb.fr/jazz-en-tech&quick=7024314' }
+                    { label: '3 concerts', price: '55€', url: 'https://www.billetweb.fr/jazz-en-tech&quick=7024311' }
                   ].map((pass, i) => (
                     <BilletwebPopupButton
                       key={i}
@@ -248,7 +247,17 @@ export default function Billetterie() {
                       {pass.label} · {pass.price}
                     </BilletwebPopupButton>
                   ))}
+                  <span
+                    className="text-sm font-semibold px-3 py-2 rounded-lg cursor-not-allowed"
+                    style={{ backgroundColor: 'rgba(247, 243, 233, 0.06)', color: 'rgba(247, 243, 233, 0.4)', border: '1px solid rgba(247, 243, 233, 0.12)' }}
+                    title="Le concert d'Erik Truffaz du 5 août est complet"
+                  >
+                    4 concerts · indisponible
+                  </span>
                 </div>
+                <p className="text-xs mt-3" style={{ color: '#b87333' }}>
+                  Le Pass 4 concerts n'est plus disponible : le concert d'Erik Truffaz du 5 août est complet. Les Pass 2 et 3 concerts restent ouverts sur les autres soirées.
+                </p>
               </div>
             </section>
 

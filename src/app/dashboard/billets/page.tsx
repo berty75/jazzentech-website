@@ -243,11 +243,11 @@ export default function BilletsPage() {
                 <colgroup>
                   <col style={{ width: '12%' }} />{/* Date */}
                   <col style={{ width: '16%' }} />{/* Participant */}
-                  <col style={{ width: '20%' }} />{/* Concert */}
-                  <col style={{ width: '8%' }} />{/* Canal */}
-                  <col style={{ width: '20%' }} />{/* Email */}
-                  <col style={{ width: '8%' }} />{/* Prix */}
-                  <col style={{ width: '16%' }} />{/* Actions */}
+                  <col style={{ width: '19%' }} />{/* Concert */}
+                  <col style={{ width: '7%' }} />{/* Canal */}
+                  <col style={{ width: '22%' }} />{/* Email */}
+                  <col style={{ width: '9%' }} />{/* Prix */}
+                  <col style={{ width: '15%' }} />{/* Actions */}
                 </colgroup>
                 <thead>
                   <tr style={{ background: CREME }}>
@@ -263,14 +263,15 @@ export default function BilletsPage() {
                       <td style={{ padding: '8px 12px', color: '#333', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={r.buyer}>{r.buyer || <span style={{ color: '#bbb' }}>—</span>}</td>
                       <td style={{ padding: '8px 12px', color: '#333', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={r.concert}>{r.concert}</td>
                       <td style={{ padding: '8px 12px', color: '#666', fontSize: '12px', whiteSpace: 'nowrap' }}>{CHANNEL_LABEL[r.channel] || r.channel || '—'}</td>
-                      <td style={{ padding: '8px 12px' }}>
+                      <td style={{ padding: '8px 12px', overflow: 'hidden' }}>
                         {r.hasEmail ? (
-                          <span className="inline-flex items-center gap-1.5" style={{ color: '#166534', fontSize: '12px' }}>
-                            <MailCheck className="w-3.5 h-3.5" />{r.email}
+                          <span className="inline-flex items-center gap-1.5" style={{ color: '#166534', fontSize: '12px', maxWidth: '100%' }} title={r.email}>
+                            <MailCheck className="w-3.5 h-3.5" style={{ flexShrink: 0 }} />
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.email}</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5" style={{ color: '#991b1b', fontSize: '12px', fontWeight: 600 }}>
-                            <MailWarning className="w-3.5 h-3.5" />Aucun email
+                          <span className="inline-flex items-center gap-1.5" style={{ color: '#991b1b', fontSize: '12px', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                            <MailWarning className="w-3.5 h-3.5" style={{ flexShrink: 0 }} />Aucun email
                           </span>
                         )}
                       </td>
