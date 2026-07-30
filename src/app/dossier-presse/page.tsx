@@ -11,6 +11,40 @@ export const metadata: Metadata = {
 export default function DossierPresse() {
 // Tableau coupuresPresse avec 13 images - ORDRE CHRONOLOGIQUE DÉCROISSANT
 const coupuresPresse = [
+  // ARTICLES 2026 (les plus récents)
+  {
+    id: 26,
+    journal: "L'Indépendant - Eurorégion",
+    date: "23 juillet 2026",
+    titre: "Pour son ouverture, Jazz en Tech mise sur les jazzwomen",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/Ind%C3%A9pendant_2026_Knobil.pdf",
+    description: "La 11e édition de Jazz en Tech avance en ordre serré. Un double hommage d'abord, s'articulant sur le centenaire de la naissance de Miles Davis et de John Coltrane. Les deux premiers soirs se tiennent à Saint-Génis-des-Fontaines."
+  },
+  {
+    id: 27,
+    journal: "L'Indépendant",
+    date: "26 juillet 2026",
+    titre: "Festival Jazz en Tech : le Knobil Trio en concert, lundi",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/Knobil_Ind%C3%A9p._26_07.pdf",
+    description: "Contrebassiste, chanteuse et compositrice, Knobil (Louise Knobil, 26 ans) invite à plonger dans son univers où le jazz, le punk, les paillettes et la chanson française fusionnent avec une énergie pétillante et audacieuse."
+  },
+  {
+    id: 28,
+    journal: "La Semaine du Roussillon",
+    date: "29 juillet 2026",
+    titre: "L'agenda complet d'août",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/La_semaine.pdf",
+    description: "Sorties, festivals, animations : l'agenda complet d'août. Jazz en Tech, Vallespir et Albères, du 28 juillet au 8 août."
+  },
+  {
+    id: 29,
+    journal: "Le TC",
+    date: "24 juillet 2026",
+    titre: "Jazz en Tech 2026 - Programme du festival",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/TC_Pub_JET.pdf",
+    description: "Le programme 2026 : Saint-Génis-des-Fontaines les 26 et 27 juillet, Céret les 5, 6, 7 et 8 août. Erik Truffaz, Dal Sasso Big Band, Barcelona Big Blues Band et Akpé Motion rendent hommage à Miles Davis et John Coltrane."
+  },
+
   // NOUVEAUX ARTICLES 2025 (les plus récents)
   {
     id: 14,
@@ -144,6 +178,26 @@ const coupuresPresse = [
   }
 ]
 
+  // Tri des coupures du plus récent au plus ancien.
+  // Les dates sont en français et de précision variable (« 23 juillet 2026 »,
+  // « Mai 2025 », « 2024 »). On construit une clé numérique aaaammjj ; quand le
+  // jour ou le mois manque, on retombe sur 00, ce qui place l'article en fin
+  // d'année sans casser l'ordre entre années.
+  const MOIS: Record<string, number> = {
+    janvier: 1, février: 2, fevrier: 2, mars: 3, avril: 4, mai: 5, juin: 6,
+    juillet: 7, août: 8, aout: 8, septembre: 9, octobre: 10, novembre: 11, décembre: 12, decembre: 12,
+  }
+  const cleDate = (d: string): number => {
+    const t = d.toLowerCase()
+    const annee = t.match(/(\d{4})/)?.[1]
+    if (!annee) return 0
+    const jour = t.match(/\b(\d{1,2})\b/)?.[1]
+    const moisNom = Object.keys(MOIS).find((m) => t.includes(m))
+    const mois = moisNom ? MOIS[moisNom] : 0
+    return Number(annee) * 10000 + mois * 100 + (jour ? Number(jour) : 0)
+  }
+  const coupuresTriees = [...coupuresPresse].sort((a, b) => cleDate(b.date) - cleDate(a.date))
+
   const citations = [
     {
       texte: "Un trésor de la musique brésilienne conçu en France",
@@ -276,11 +330,20 @@ const coupuresPresse = [
             
             {/* Articles avec images - ORDRE CHRONOLOGIQUE DÉCROISSANT */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {coupuresPresse.map((article) => (
+              {coupuresTriees.map((article) => {
+                // Les articles PDF ne s'affichent pas dans <Image>. Cloudinary
+                // génère l'aperçu de la première page en remplaçant .pdf par .jpg
+                // (transformation pg_1 = page 1). Le lien « Voir en grand » pointe,
+                // lui, vers le PDF d'origine.
+                const isPdf = article.image.toLowerCase().endsWith('.pdf')
+                const vignette = isPdf
+                  ? article.image.replace('/upload/', '/upload/pg_1,f_jpg,q_auto/').replace(/\.pdf$/i, '.jpg')
+                  : article.image
+                return (
                 <div key={article.id} className="rounded-xl p-4 md:p-6 transition-shadow" style={{ backgroundColor: 'rgba(26, 26, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.2)' }}>
                   <div className="relative mb-4 rounded-lg overflow-hidden" style={{ height: '250px' }}>
                     <Image 
-                      src={article.image}
+                      src={vignette}
                       alt={article.titre}
                       fill
                       className="object-contain"
@@ -316,7 +379,8 @@ const coupuresPresse = [
                     Voir en grand
                   </a>
                 </div>
-              ))}
+                )
+              })}
             </div>
           </section>
   
