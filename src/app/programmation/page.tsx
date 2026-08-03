@@ -43,7 +43,7 @@ export default function Programmation() {
       description: 'Hommage à John Coltrane pour les 100 ans de sa naissance',
       date: 'Jeudi 6 août',
       time: '21h',
-      image: 'https://res.cloudinary.com/dpgfensnv/image/upload/c_fill,g_auto,w_1200,h_900,f_auto,q_auto/Dal-Sasso-groupe.jpg',
+      image: 'https://res.cloudinary.com/dpgfensnv/image/upload/c_fill,g_auto,w_1200,h_900,f_auto,q_auto/Dal-Sasso.jpg',
       badge: 'BIG BAND',
       badgeColor: '#722f37',
       slug: 'dal-sasso', ticketUrl: 'https://www.billetweb.fr/jazz-en-tech&quick=7024291',

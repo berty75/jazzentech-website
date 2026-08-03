@@ -36,7 +36,7 @@ export default function ArtistesIndex() {
     {
       name: 'Dal Sasso Big Band',
       slug: 'dal-sasso',
-      image: 'https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_800/Dal-Sasso-groupe.jpg',
+      image: 'https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_800/Dal-Sasso.jpg',
       date: '6 août 2026',
       venue: 'Céret',
       type: 'Big Band',

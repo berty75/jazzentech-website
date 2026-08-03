@@ -174,7 +174,7 @@ const artistsData = {
     name: 'Dal Sasso Big Band',
     subtitle: 'Africa Brass Revisited',
     genre: 'Big Band • Jazz • Hommage Coltrane',
-    image: 'https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_800/Dal-Sasso-groupe.jpg',
+    image: 'https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_800/Dal-Sasso.jpg',
     date: 'JEUDI 6 AOÛT 2026',
     time: '21H00',
     venue: 'Place de la République, Céret',

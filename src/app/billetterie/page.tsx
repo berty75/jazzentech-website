@@ -116,7 +116,7 @@ export default function Billetterie() {
       subtitle: 'Africa Brass Revisited',
       date: 'Jeudi 6 août',
       time: '21h',
-      image: 'https://res.cloudinary.com/dpgfensnv/image/upload/c_fill,g_auto,w_600,h_450,f_auto,q_auto/Dal-Sasso-groupe.jpg',
+      image: 'https://res.cloudinary.com/dpgfensnv/image/upload/c_fill,g_auto,w_600,h_450,f_auto,q_auto/Dal-Sasso.jpg',
       badge: 'BIG BAND',
       badgeColor: '#722f37',
       slug: 'dal-sasso', ticketUrl: 'https://www.billetweb.fr/jazz-en-tech&quick=7024291',
