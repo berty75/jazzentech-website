@@ -7,7 +7,7 @@ import DashboardShell from '@/components/DashboardShell'
 
 const editorColors = ['#722f37', '#d4af37', '#b87333', '#1a1a1a', '#16a34a', '#2563eb', '#dc2626', '#ffffff']
 
-type Contact = { _id: string; firstName: string; lastName: string; email: string; editions: string[]; unsubscribed: boolean }
+type Contact = { _id: string; firstName: string; lastName: string; email: string; editions: string[]; unsubscribed: boolean; lastEmailSentAt?: number }
 
 type FormatState = {
   bold: boolean; italic: boolean; justifyLeft: boolean; justifyCenter: boolean;
@@ -37,12 +37,43 @@ export default function MessageriePage() {
   const [showContacts, setShowContacts] = useState(false)
   const [contactSearch, setContactSearch] = useState('')
   const [contactFilter, setContactFilter] = useState('')
+  const [hideContacted, setHideContacted] = useState(false)
 
   useEffect(() => {
     fetch('/api/contacts').then(r => r.json()).then(d => {
       if (Array.isArray(d)) setContacts(d.filter(c => !c.unsubscribed))
     }).catch(() => {})
+
+    // Recharger un éventuel brouillon en cours (campagne étalée sur plusieurs
+    // jours) : objet, message et liste complète des destinataires.
+    fetch('/api/newsletter/draft').then(r => r.json()).then(d => {
+      if (d?.draft) {
+        if (d.draft.subject) setSubject(d.draft.subject)
+        if (Array.isArray(d.draft.recipients)) setRecipients(d.draft.recipients)
+        if (d.draft.content) {
+          setEditorContent(d.draft.content)
+          // Réinjecter dans l'éditeur une fois monté.
+          setTimeout(() => {
+            if (editorRef.current) editorRef.current.innerHTML = d.draft.content
+          }, 0)
+        }
+      }
+    }).catch(() => {})
   }, [])
+
+  // Sauvegarde du brouillon (appelée après chaque envoi de lot).
+  const saveDraft = async (list: string[]) => {
+    try {
+      await fetch('/api/newsletter/draft', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subject, content: getRawContent(), recipients: list }),
+      })
+    } catch { /* non bloquant */ }
+  }
+
+  const clearDraft = async () => {
+    try { await fetch('/api/newsletter/draft', { method: 'DELETE' }) } catch {}
+  }
 
   const updateFormatState = useCallback(() => {
     setFormatState({
@@ -138,8 +169,41 @@ export default function MessageriePage() {
   const removeRecipient = (email: string) => setRecipients(recipients.filter(r => r !== email))
 
   const addAllFiltered = () => {
-    const newEmails = filteredContacts.map(c => c.email).filter(e => !recipients.includes(e))
+    const dejaLa = new Set(recipients)  // recipients sont déjà en minuscules
+    const newEmails = filteredContacts
+      .map(c => c.email.trim().toLowerCase())
+      .filter(e => !dejaLa.has(e))
     setRecipients([...recipients, ...newEmails])
+    setShowContacts(false)
+  }
+
+  // Ajoute d'un coup jusqu'à 300 contacts NON encore contactés récemment et pas
+  // déjà dans la liste. C'est le "paquet de 300" : un clic prépare l'envoi du
+  // lot, sans cliquer contact par contact ni charger les 950.
+  // Nombre d'emails déjà partis AUJOURD'HUI (jour calendaire) : c'est ce que
+  // Brevo décompte des 300 quotidiens. Différent du compteur "20 h glissantes".
+  const envoyesAujourdhui = () => {
+    const debutJour = new Date()
+    debutJour.setHours(0, 0, 0, 0)
+    const seuil = debutJour.getTime()
+    return contacts.filter(c => c.lastEmailSentAt !== undefined && c.lastEmailSentAt >= seuil).length
+  }
+
+  const add300Suivants = () => {
+    // On complète jusqu'au quota Brevo du jour : 300 moins ce qui est déjà parti
+    // aujourd'hui, moins ce qui est déjà dans la liste (déjà prêt à partir).
+    const place = Math.max(0, 300 - envoyesAujourdhui() - recipients.length)
+    if (place === 0) {
+      setShowContacts(false)
+      return
+    }
+    const dejaLa = new Set(recipients)
+    const candidats = filteredContacts
+      .filter(c => !contactedRecently(c))
+      .map(c => (c.email || '').trim().toLowerCase())
+      .filter(e => e && !dejaLa.has(e))
+    const lot = candidats.slice(0, place)
+    setRecipients([...recipients, ...lot])
     setShowContacts(false)
   }
 
@@ -171,26 +235,49 @@ export default function MessageriePage() {
     </div>`
   }
 
+  const BATCH_SIZE = 300
+
   const handleSend = async () => {
-    const finalRecipients = [...recipients]
-    const pending = recipientInput.trim()
-    if (pending && pending.includes('@') && !finalRecipients.includes(pending)) {
-      finalRecipients.push(pending)
-      setRecipients(finalRecipients)
+    // On complète d'abord avec l'email éventuellement resté dans le champ.
+    const pending = recipientInput.trim().toLowerCase()
+    if (pending && pending.includes('@') && !recipients.includes(pending)) {
+      setRecipients([...recipients, pending])
       setRecipientInput('')
+      return // le prochain clic enverra, avec la liste à jour
     }
-    if (!subject || !finalRecipients.length) { setError('Ajoutez un objet et au moins un destinataire'); return }
+    if (!subject) { setError('Ajoutez un objet'); return }
+
+    // On envoie UNIQUEMENT le prochain lot de 300 non encore contactés.
+    const lot = prochainLot
+    if (!lot.length) { setError('Aucun destinataire restant à contacter'); return }
+
     const content = getRawContent()
     if (!content.trim()) { setError('Ecrivez votre message'); return }
     setLoading(true); setError(''); setResult(null)
     try {
       const res = await fetch('/api/newsletter', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ subject, html: prepareHtmlForEmail(content), recipients: finalRecipients }),
+        body: JSON.stringify({ subject, html: prepareHtmlForEmail(content), recipients: lot }),
       })
       const data = await res.json()
       if (res.ok) {
         setResult(data)
+        // Recharger les contacts pour que les dates "déjà envoyé" se mettent à jour
+        // immédiatement : le prochain lot s'ajustera tout seul.
+        fetch('/api/contacts').then(r => r.json()).then(d => {
+          if (Array.isArray(d)) setContacts(d.filter((c: Contact) => !c.unsubscribed))
+        }).catch(() => {})
+
+        // Gestion du brouillon : on garde la liste COMPLÈTE des destinataires pour
+        // retrouver la campagne demain. Le lot suivant se recalcule via les dates
+        // "déjà contacté". Quand il ne reste plus personne, on efface le brouillon.
+        const resteAContacter = lot.length >= recipientsRestants.length
+        if (resteAContacter) {
+          clearDraft()
+        } else {
+          saveDraft(recipients)
+        }
+
         if (data.errors > 0) {
           const errs = data.results?.filter((r: any) => r.status === 'error').map((r: any) => r.email + ': ' + r.error).join(', ')
           setError(errs || 'Erreurs lors de l\'envoi')
@@ -202,11 +289,52 @@ export default function MessageriePage() {
 
   const years = [...new Set(contacts.flatMap(c => c.editions || []))].sort()
 
+  // "Contacté récemment" = dans les dernières 20 h. Couvre le cas d'une campagne
+  // étalée sur plusieurs jours à cause de la limite Brevo (300/jour) : on ne veut
+  // pas réécrire le lendemain à ceux touchés la veille.
+  const contactedRecently = (c: Contact) =>
+    c.lastEmailSentAt !== undefined && Date.now() - c.lastEmailSentAt < 20 * 60 * 60 * 1000
+
+  // Lots d'envoi. Défini APRÈS contactedRecently (une const fléchée n'est pas
+  // hoistée : l'utiliser avant sa définition plantait le rendu).
+  // On écarte les destinataires déjà contactés récemment ; le prochain lot est
+  // donc composé de gens qui n'ont pas encore reçu l'email. Set pré-calculé
+  // plutôt qu'un .find() par destinataire (plus rapide, et robuste aux emails
+  // absents).
+  const contactesRecemmentSet = new Set(
+    contacts
+      .filter((c) => contactedRecently(c))
+      .map((c) => (c.email || '').trim().toLowerCase())
+  )
+  const recipientsRestants = recipients.filter(
+    (email) => !contactesRecemmentSet.has((email || '').trim().toLowerCase())
+  )
+  const prochainLot = recipientsRestants.slice(0, BATCH_SIZE)
+  const noLotActuel = recipients.length > 0
+    ? Math.ceil((recipients.length - recipientsRestants.length) / BATCH_SIZE) + 1
+    : 1
+  const nbLotsTotal = Math.ceil(recipients.length / BATCH_SIZE)
+
+  const formatLastSent = (ts?: number) => {
+    if (!ts) return null
+    const d = new Date(ts)
+    const auj = new Date()
+    const memeJour = d.toDateString() === auj.toDateString()
+    const heure = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+    if (memeJour) return `Envoyé aujourd'hui ${heure}`
+    return `Envoyé le ${d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`
+  }
+
   const filteredContacts = contacts.filter(c => {
     const match = !contactSearch || `${c.firstName} ${c.lastName} ${c.email}`.toLowerCase().includes(contactSearch.toLowerCase())
     const matchYear = !contactFilter || c.editions?.includes(contactFilter)
-    return match && matchYear
+    const matchContacted = !hideContacted || !contactedRecently(c)
+    return match && matchYear && matchContacted
   })
+
+  // Compteur : combien de contacts (hors désabonnés) ont déjà reçu un email récemment.
+  const nbActifs = contacts.filter(c => !c.unsubscribed).length
+  const nbContactesRecemment = contacts.filter(c => !c.unsubscribed && contactedRecently(c)).length
 
   const labelStyle: React.CSSProperties = { display: 'block', fontSize: '12px', fontWeight: 600, color: '#555', marginBottom: '8px', letterSpacing: '0.03em', textTransform: 'uppercase' }
   const inputStyle: React.CSSProperties = { width: '100%', height: '44px', padding: '0 14px', fontSize: '14px', color: '#1a1a1a', background: '#f7f6f3', border: '1px solid #ddd', borderRadius: '8px', outline: 'none', boxSizing: 'border-box' }
@@ -258,6 +386,15 @@ export default function MessageriePage() {
 
           {showContacts && (
             <div className="mt-3 rounded-xl p-3 sm:p-4" style={{ background: '#fff', border: '1px solid #e5e2dc' }}>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 p-2 rounded-lg" style={{ background: '#f7f6f3', fontSize: '12px' }}>
+                <span style={{ color: '#555' }}>
+                  <strong style={{ color: '#722f37' }}>{nbContactesRecemment}</strong> / {nbActifs} contacts déjà écrits (dernières 20 h)
+                </span>
+                <label className="flex items-center gap-1.5 cursor-pointer" style={{ color: '#555' }}>
+                  <input type="checkbox" checked={hideContacted} onChange={(e) => setHideContacted(e.target.checked)} />
+                  Cacher ceux déjà contactés
+                </label>
+              </div>
               <div className="flex flex-col sm:flex-row gap-2 mb-3">
                 <div className="flex-1 relative">
                   <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: '#999' }} />
@@ -270,21 +407,32 @@ export default function MessageriePage() {
                     <option value="">Toutes editions</option>
                     {years.map(y => <option key={y} value={y}>{y}</option>)}
                   </select>
+                  <button onClick={add300Suivants}
+                    className="text-xs px-3 rounded-md shrink-0"
+                    style={{ background: '#722f37', color: '#fff', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap', fontWeight: 600 }}>
+                    + Compléter à 300 (reste {Math.max(0, 300 - envoyesAujourdhui() - recipients.length)})
+                  </button>
                   <button onClick={addAllFiltered}
                     className="text-xs px-3 rounded-md shrink-0"
-                    style={{ background: '#722f37', color: '#fff', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                    style={{ background: 'none', color: '#722f37', border: '1px solid #722f37', cursor: 'pointer', whiteSpace: 'nowrap' }}>
                     + Tous ({filteredContacts.length})
                   </button>
                 </div>
               </div>
               <div style={{ maxHeight: '200px', overflow: 'auto' }}>
                 {filteredContacts.slice(0, 50).map(c => {
-                  const added = recipients.includes(c.email)
+                  const added = recipients.includes(c.email.trim().toLowerCase())
+                  const dejaEcrit = formatLastSent(c.lastEmailSentAt)
                   return (
-                    <div key={c._id} className="flex items-center justify-between py-1.5 px-2 rounded hover:bg-gray-50 gap-2" style={{ fontSize: '13px' }}>
+                    <div key={c._id} className="flex items-center justify-between py-1.5 px-2 rounded hover:bg-gray-50 gap-2" style={{ fontSize: '13px', opacity: contactedRecently(c) ? 0.55 : 1 }}>
                       <div className="min-w-0">
                         <span className="truncate block sm:inline" style={{ fontWeight: 500, color: '#1a1a1a' }}>{c.firstName} {c.lastName}</span>
                         <span className="truncate block sm:inline sm:ml-2" style={{ color: '#999', fontSize: '12px' }}>{c.email}</span>
+                        {dejaEcrit && (
+                          <span className="block" style={{ color: contactedRecently(c) ? '#b45309' : '#999', fontSize: '11px', fontWeight: 500 }}>
+                            ✓ {dejaEcrit}
+                          </span>
+                        )}
                       </div>
                       {added ? (
                         <span className="shrink-0 text-xs" style={{ color: '#16a34a' }}>Ajoute</span>
@@ -468,12 +616,42 @@ export default function MessageriePage() {
           </div>
         )}
 
-        <button onClick={handleSend} disabled={loading}
-          className="flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm w-full sm:w-auto justify-center"
-          style={{ background: '#722f37', color: '#fff', border: 'none', fontWeight: 600, cursor: 'pointer', opacity: loading ? 0.6 : 1 }}>
-          {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-4 h-4" />}
-          {loading ? 'Envoi en cours...' : `Envoyer (${recipients.length} destinataire${recipients.length > 1 ? 's' : ''})`}
-        </button>
+        {recipients.length > BATCH_SIZE && (
+          <div className="mb-3 p-3 rounded-xl" style={{ background: '#fdf6ec', border: '1px solid #e8d5b0', fontSize: '13px', color: '#7a5c1e' }}>
+            <strong>{recipients.length} destinataires</strong> sélectionnés — Brevo limite à {BATCH_SIZE}/jour.
+            {' '}Envoi par lots : <strong>{nbLotsTotal} lots</strong> à faire, un par jour.
+            {recipientsRestants.length < recipients.length && (
+              <> Déjà contactés : <strong>{recipients.length - recipientsRestants.length}</strong>. Restants : <strong>{recipientsRestants.length}</strong>.</>
+            )}
+          </div>
+        )}
+
+        <div className="flex flex-col sm:flex-row gap-2">
+          <button onClick={handleSend} disabled={loading || prochainLot.length === 0}
+            className="flex items-center gap-2 px-6 py-3.5 rounded-xl text-sm w-full sm:w-auto justify-center"
+            style={{ background: '#722f37', color: '#fff', border: 'none', fontWeight: 600, cursor: 'pointer', opacity: (loading || prochainLot.length === 0) ? 0.6 : 1 }}>
+            {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-4 h-4" />}
+            {loading
+              ? 'Envoi en cours...'
+              : prochainLot.length === 0
+                ? 'Tous les destinataires ont été contactés'
+                : recipients.length > BATCH_SIZE
+                  ? `Envoyer le lot ${noLotActuel}/${nbLotsTotal} (${prochainLot.length} destinataire${prochainLot.length > 1 ? 's' : ''})`
+                  : `Envoyer (${prochainLot.length} destinataire${prochainLot.length > 1 ? 's' : ''})`}
+          </button>
+          {recipients.length > 0 && (
+            <button onClick={() => saveDraft(recipients)} disabled={loading}
+              className="flex items-center gap-2 px-5 py-3.5 rounded-xl text-sm w-full sm:w-auto justify-center"
+              style={{ background: 'none', color: '#722f37', border: '1px solid #722f37', fontWeight: 600, cursor: 'pointer' }}>
+              Sauvegarder sans envoyer
+            </button>
+          )}
+        </div>
+        {recipients.length > BATCH_SIZE && prochainLot.length > 0 && (
+          <p className="mt-2" style={{ fontSize: '12px', color: '#999' }}>
+            Après cet envoi, revenez demain : le bouton passera au lot suivant automatiquement.
+          </p>
+        )}
       </div>
     </DashboardShell>
   )

@@ -95,3 +95,53 @@ export const getClientStats = query({
     };
   },
 });
+// Marque une liste d'emails comme "contactés maintenant" et enregistre la
+// campagne. Appelé par /api/newsletter après un envoi réussi.
+// C'est ce qui permet de savoir, le lendemain, qui a déjà reçu quoi.
+export const recordCampaignSent = mutation({
+  args: {
+    subject: v.string(),
+    body: v.string(),
+    sentBy: v.string(),
+    emails: v.array(v.string()),   // uniquement les envois RÉUSSIS
+  },
+  handler: async (ctx, args) => {
+    const now = Date.now();
+
+    // 1. Horodater chaque contact réellement touché.
+    let marked = 0;
+    for (const email of args.emails) {
+      const client = await ctx.db
+        .query("clients")
+        .withIndex("by_email", (q) => q.eq("email", email))
+        .first();
+      if (client) {
+        await ctx.db.patch(client._id, { lastEmailSentAt: now });
+        marked++;
+      }
+    }
+
+    // 2. Garder une trace de la campagne elle-même.
+    await ctx.db.insert("emailCampaigns", {
+      subject: args.subject,
+      body: args.body,
+      sentBy: args.sentBy,
+      recipientCount: args.emails.length,
+      batchCount: Math.ceil(args.emails.length / 300),
+      status: "sent",
+      sentAt: now,
+      createdAt: now,
+    });
+
+    return { marked };
+  },
+});
+
+// Historique des campagnes, de la plus récente à la plus ancienne.
+export const listCampaigns = query({
+  args: {},
+  handler: async (ctx) => {
+    const all = await ctx.db.query("emailCampaigns").collect();
+    return all.sort((a, b) => (b.sentAt ?? b.createdAt) - (a.sentAt ?? a.createdAt));
+  },
+});

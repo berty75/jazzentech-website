@@ -1,9 +1,12 @@
 // PATH: src/app/api/newsletter/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import { Resend } from 'resend'
+import { ConvexHttpClient } from 'convex/browser'
+import { api } from '../../../../convex/_generated/api'
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY
 const resend = new Resend(process.env.RESEND_API_KEY)
+const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
 
 function wrapInEmailTemplate(content: string): string {
   // Ajouter des styles inline aux listes pour compatibilité email
@@ -61,8 +64,15 @@ async function sendWithResend(email: string, subject: string, html: string): Pro
 }
 
 export async function POST(req: NextRequest) {
-  const { subject, html, recipients } = await req.json()
+  const { subject, html, recipients, sentBy } = await req.json()
   if (!subject || !html || !recipients?.length) return NextResponse.json({ error: 'Champs manquants' }, { status: 400 })
+
+  // Garde-fou limite Brevo : 300 emails/jour sur le compte entier.
+  if (recipients.length > 300) {
+    return NextResponse.json({
+      error: `${recipients.length} destinataires sélectionnés, mais Brevo est limité à 300 par jour. Réduisez la sélection à 300 maximum (le filtre "déjà contactés" vous aide à voir qui reste).`,
+    }, { status: 400 })
+  }
 
   const emailHtml = wrapInEmailTemplate(html)
   const results: { email: string; status: string; via?: string; error?: string }[] = []
@@ -77,8 +87,32 @@ export async function POST(req: NextRequest) {
     results.push({ email, status: 'error', error: 'Échec envoi Brevo + Resend' })
   }
 
+  // Marquer uniquement les envois réussis et archiver la campagne. C'est ce qui
+  // permet, le lendemain, de savoir qui a déjà reçu l'email.
+  const sentEmails = results.filter(r => r.status === 'sent').map(r => r.email)
+  if (sentEmails.length > 0) {
+    try {
+      await convex.mutation(api.clients.recordCampaignSent, {
+        subject,
+        body: html,
+        sentBy: sentBy || 'inconnu',
+        emails: sentEmails,
+      })
+    } catch (e) {
+      console.error('[newsletter] enregistrement Convex échoué', e)
+      // L'envoi a réussi : on ne renvoie pas d'erreur au client pour autant,
+      // mais le marquage a échoué — à signaler dans la réponse.
+      return NextResponse.json({
+        sent: sentEmails.length,
+        errors: results.filter(r => r.status === 'error').length,
+        warning: 'Emails envoyés mais historique non enregistré — vérifiez avant un nouvel envoi.',
+        results,
+      })
+    }
+  }
+
   return NextResponse.json({
-    sent: results.filter(r => r.status === 'sent').length,
+    sent: sentEmails.length,
     errors: results.filter(r => r.status === 'error').length,
     results,
   })
