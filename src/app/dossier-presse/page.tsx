@@ -18,6 +18,30 @@ const ANNEES_AFFICHEES = [2026]
 const coupuresPresse = [
   // ARTICLES 2026 (les plus récents)
   {
+    id: 30,
+    journal: "L'Indépendant",
+    date: "1 février 2026",
+    titre: "Jazz en Tech 2026 : quand Truffaz rencontre Miles Davis",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/jazz_en_tech_erik_truffaz_Indepedant.pdf",
+    description: "Ce 1er février s'ouvrent les réservations du premier concert de la 11e édition de Jazz en Tech à Céret. Le trompettiste Erik Truffaz et le chanteur flamenco Antonio Lizana proposent « New Sketches of Spain », une relecture ambitieuse de l'œuvre de Miles Davis. Tarif préférentiel de 20 € au lieu de 25 jusqu'au 1er mars."
+  },
+  {
+    id: 31,
+    journal: "L'Indépendant",
+    date: "2 février 2026",
+    titre: "Nouvelle tête d'affiche pour Jazz en Tech",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/jazz_en_tech_2026_ladyva.pdf",
+    description: "Ladyva, pianiste virtuose du boogie-woogie et du honky-tonk aux centaines de millions de vues, sera en concert le 7 août à Céret. Elle sera épaulée par le Barcelona Big Blues Band et son chef d'orchestre Ivan Kovacevic."
+  },
+  {
+    id: 32,
+    journal: "La Semaine du Roussillon",
+    date: "23 juillet 2026",
+    titre: "Hommage au sommet pour la 11e édition de Jazz en Tech",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/la_semaine_n1548.pdf",
+    description: "La 11e édition de Jazz en Tech investit Saint-Génis-des-Fontaines et Céret entre le 26 juillet et le 7 août. Ce festival itinérant de jazz contemporain rend hommage aux centenaires de Miles Davis et John Coltrane, avec notamment Erik Truffaz et Antonio Lizana le 5 août, puis Ladyva le 7 août."
+  },
+  {
     id: 26,
     journal: "L'Indépendant - Eurorégion",
     date: "23 juillet 2026",
