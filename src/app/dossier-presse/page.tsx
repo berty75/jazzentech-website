@@ -271,6 +271,9 @@ const coupuresPresse = [
         <div className="max-w-6xl mx-auto">
   
           {/* Informations clés */}
+          {/* Bandeau chiffres-clés — masqué : contenu de l'édition précédente (10e).
+              Pour le réafficher avec les chiffres 2026, retirer le "false &&". */}
+          {false && (
           <section className="mb-8 md:mb-12">
             <div className="grid md:grid-cols-3 gap-4 md:gap-6">
               <div 
@@ -301,8 +304,11 @@ const coupuresPresse = [
               </div>
             </div>
           </section>
+          )}
   
-          {/* Citations presse */}
+          {/* Citations presse — masqué : citations d'artistes de l'édition précédente.
+              Pour le réafficher avec les citations 2026, retirer le "false &&". */}
+          {false && (
           <section className="mb-8 md:mb-12">
             <div className="flex items-center mb-6">
               <Quote className="w-6 h-6 mr-3" style={{ color: '#f7f3e9' }} />
@@ -331,6 +337,7 @@ const coupuresPresse = [
               ))}
             </div>
           </section>
+          )}
   
           {/* Revue de presse - TRIÉE PAR ORDRE CHRONOLOGIQUE */}
           <section className="mb-8 md:mb-12">
