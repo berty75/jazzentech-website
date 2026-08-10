@@ -10,6 +10,11 @@ export const metadata: Metadata = {
 
 export default function DossierPresse() {
 // Tableau coupuresPresse avec 13 images - ORDRE CHRONOLOGIQUE DÉCROISSANT
+// Années affichées dans la revue de presse. Pour réafficher les éditions
+// précédentes, ajouter leur année ici (ex. [2026, 2025, 2024]). Les articles
+// restent dans le code, ils sont simplement masqués tant que leur année n'y est pas.
+const ANNEES_AFFICHEES = [2026]
+
 const coupuresPresse = [
   // ARTICLES 2026 (les plus récents)
   {
@@ -196,7 +201,14 @@ const coupuresPresse = [
     const mois = moisNom ? MOIS[moisNom] : 0
     return Number(annee) * 10000 + mois * 100 + (jour ? Number(jour) : 0)
   }
-  const coupuresTriees = [...coupuresPresse].sort((a, b) => cleDate(b.date) - cleDate(a.date))
+  // On ne garde que les articles dont l'année figure dans ANNEES_AFFICHEES.
+  const anneeDe = (d: string): number => {
+    const m = d.toLowerCase().match(/(\d{4})/)
+    return m ? Number(m[1]) : 0
+  }
+  const coupuresTriees = [...coupuresPresse]
+    .filter((a) => ANNEES_AFFICHEES.includes(anneeDe(a.date)))
+    .sort((a, b) => cleDate(b.date) - cleDate(a.date))
 
   const citations = [
     {
@@ -325,7 +337,6 @@ const coupuresPresse = [
             <div className="flex items-center mb-6">
               <ImageIcon className="w-6 h-6 mr-3" style={{ color: '#f7f3e9' }} />
               <h2 className="text-xl md:text-2xl font-bold" style={{ color: '#f7f3e9' }}>Revue de presse</h2>
-              <span className="ml-3 text-sm text-stone-300">(du plus récent au plus ancien)</span>
             </div>
             
             {/* Articles avec images - ORDRE CHRONOLOGIQUE DÉCROISSANT */}
