@@ -25,6 +25,39 @@ const getCloudinaryUrlFull = (src: string) => {
 
 // Données des photos complètes - AVEC URLs CLOUDINARY
 const photos = [
+    // ===== ÉDITION 2026 (photos d'une bénévole, libres de droits) =====
+    { id: 2601, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954099/Truffaz_2026_2.jpg', alt: 'Erik Truffaz en concert à Céret - Jazz en Tech 2026', category: 'artistes', artist: 'Erik Truffaz', year: 2026, caption: 'Erik Truffaz & Antonio Lizana' },
+    { id: 2602, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954100/Truffaz_2026_3.jpg', alt: 'Erik Truffaz sur scène - Jazz en Tech 2026', category: 'artistes', artist: 'Erik Truffaz', year: 2026, caption: 'Erik Truffaz & Antonio Lizana' },
+    { id: 2603, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954102/Truffaz_2026_4.jpg', alt: 'Erik Truffaz à la trompette - Jazz en Tech 2026', category: 'artistes', artist: 'Erik Truffaz', year: 2026, caption: 'Erik Truffaz & Antonio Lizana' },
+    { id: 2604, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954103/Truffaz_2026_5.jpg', alt: 'Erik Truffaz en performance - Jazz en Tech 2026', category: 'artistes', artist: 'Erik Truffaz', year: 2026, caption: 'Erik Truffaz & Antonio Lizana' },
+    { id: 2605, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954085/Ladyva_2026_1.jpg', alt: 'Ladyva au piano - Jazz en Tech 2026', category: 'artistes', artist: 'Ladyva', year: 2026, caption: 'Ladyva & Barcelona Big Blues Band' },
+    { id: 2606, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954086/Ladyva_2026_2.jpg', alt: 'Ladyva en concert - Jazz en Tech 2026', category: 'artistes', artist: 'Ladyva', year: 2026, caption: 'Ladyva & Barcelona Big Blues Band' },
+    { id: 2607, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954088/Ladyva_2026_3.jpg', alt: 'Ladyva au boogie-woogie - Jazz en Tech 2026', category: 'artistes', artist: 'Ladyva', year: 2026, caption: 'Ladyva & Barcelona Big Blues Band' },
+    { id: 2608, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954089/Ladyva_2026_4.jpg', alt: 'Ladyva sur scène - Jazz en Tech 2026', category: 'artistes', artist: 'Ladyva', year: 2026, caption: 'Ladyva & Barcelona Big Blues Band' },
+    { id: 2609, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954091/Ladyva_2026_5.jpg', alt: 'Ladyva en performance - Jazz en Tech 2026', category: 'artistes', artist: 'Ladyva', year: 2026, caption: 'Ladyva & Barcelona Big Blues Band' },
+    { id: 2610, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954071/Dal_Sasso_2026_1.jpg', alt: 'Dal Sasso Big Band - Jazz en Tech 2026', category: 'artistes', artist: 'Dal Sasso Big Band', year: 2026, caption: 'Dal Sasso Big Band - Africa Brass' },
+    { id: 2611, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954072/Dal_Sasso_2026_2.jpg', alt: 'Dal Sasso Big Band en concert - Jazz en Tech 2026', category: 'artistes', artist: 'Dal Sasso Big Band', year: 2026, caption: 'Dal Sasso Big Band - Africa Brass' },
+    { id: 2612, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954074/Dal_Sasso_2026_3.jpg', alt: 'Dal Sasso Big Band sur scène - Jazz en Tech 2026', category: 'artistes', artist: 'Dal Sasso Big Band', year: 2026, caption: 'Dal Sasso Big Band - Africa Brass' },
+    { id: 2613, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954075/Dal_Sasso_2026_4.jpg', alt: 'Dal Sasso Big Band en performance - Jazz en Tech 2026', category: 'artistes', artist: 'Dal Sasso Big Band', year: 2026, caption: 'Dal Sasso Big Band - Africa Brass' },
+    { id: 2614, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954077/Dal_Sasso_2026_5.jpg', alt: 'Dal Sasso Big Band - Jazz en Tech 2026', category: 'artistes', artist: 'Dal Sasso Big Band', year: 2026, caption: 'Dal Sasso Big Band - Africa Brass' },
+    { id: 2615, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954057/akpe_2026_1.jpg', alt: 'Akpé Motion en concert - Jazz en Tech 2026', category: 'artistes', artist: 'Akpé Motion', year: 2026, caption: 'Akpé Motion featuring Karla Harris' },
+    { id: 2616, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954058/akpe_2026_2.jpg', alt: 'Akpé Motion sur scène - Jazz en Tech 2026', category: 'artistes', artist: 'Akpé Motion', year: 2026, caption: 'Akpé Motion featuring Karla Harris' },
+    { id: 2617, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954060/akpe_2026_3.jpg', alt: 'Akpé Motion en performance - Jazz en Tech 2026', category: 'artistes', artist: 'Akpé Motion', year: 2026, caption: 'Akpé Motion featuring Karla Harris' },
+    { id: 2618, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954056/akpe_2026__4.jpg', alt: 'Akpé Motion - Jazz en Tech 2026', category: 'artistes', artist: 'Akpé Motion', year: 2026, caption: 'Akpé Motion featuring Karla Harris' },
+    { id: 2619, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954061/akpe_2026_5.jpg', alt: 'Akpé Motion en concert - Jazz en Tech 2026', category: 'artistes', artist: 'Akpé Motion', year: 2026, caption: 'Akpé Motion featuring Karla Harris' },
+    { id: 2620, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954063/akpe_2026_6.jpg', alt: 'Akpé Motion sur scène - Jazz en Tech 2026', category: 'artistes', artist: 'Akpé Motion', year: 2026, caption: 'Akpé Motion featuring Karla Harris' },
+    { id: 2621, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954063/Cecil_L_Recchia_2026_1.jpg', alt: 'Cécil L. Recchia en concert - Jazz en Tech 2026', category: 'artistes', artist: 'Cécil L. Recchia', year: 2026, caption: 'Cécil L. Recchia Quintet' },
+    { id: 2622, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954066/Cecil_L_Recchia_2026_2.jpg', alt: 'Cécil L. Recchia sur scène - Jazz en Tech 2026', category: 'artistes', artist: 'Cécil L. Recchia', year: 2026, caption: 'Cécil L. Recchia Quintet' },
+    { id: 2623, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954082/Knobil_2026_1.jpg', alt: 'Louise Knobil en concert - Jazz en Tech 2026', category: 'artistes', artist: 'Knobil Trio', year: 2026, caption: 'Trio de Louise Knobil' },
+    { id: 2624, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954083/Knobil_2026_2.jpg', alt: 'Louise Knobil à la contrebasse - Jazz en Tech 2026', category: 'artistes', artist: 'Knobil Trio', year: 2026, caption: 'Trio de Louise Knobil' },
+    { id: 2625, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954092/Lisa_Jazz_trio_2026_1.jpg', alt: 'Lisa Jazz Trio en concert - Jazz en Tech 2026', category: 'artistes', artist: 'Lisa Jazz Trio', year: 2026, caption: 'Lisa Jazz Trio' },
+    { id: 2626, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954094/Lisa_jazz_trio_2026_2.jpg', alt: 'Lisa Jazz Trio sur scène - Jazz en Tech 2026', category: 'artistes', artist: 'Lisa Jazz Trio', year: 2026, caption: 'Lisa Jazz Trio' },
+    { id: 2627, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954068/Cloitre_2026.jpg', alt: 'Le cloître de Saint-Génis-des-Fontaines - Jazz en Tech 2026', category: 'lieux', artist: '', year: 2026, caption: 'Cloître de Saint-Génis-des-Fontaines' },
+    { id: 2628, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954078/Harmonie_Ceret_2026.jpg', alt: 'Harmonie de Céret - Jazz en Tech 2026', category: 'ambiance', artist: '', year: 2026, caption: 'Harmonie de Céret' },
+    { id: 2629, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954080/Intervention_Musee_2026.jpg', alt: 'Intervention au musée - Jazz en Tech 2026', category: 'ambiance', artist: '', year: 2026, caption: 'Intervention au musée' },
+    { id: 2630, src: 'https://res.cloudinary.com/dpgfensnv/image/upload/v1786954095/Public_2026.jpg', alt: 'Le public du festival - Jazz en Tech 2026', category: 'ambiance', artist: '', year: 2026, caption: 'Le public de Jazz en Tech' },
+
+    // ===== ÉDITION 2025 (© Jacques Martinez) =====
     // Charlotte Planchou (6 photos)
     {
       id: 1,
@@ -284,25 +317,25 @@ const categories = [
   { key: 'lieux', label: 'Lieux', count: photos.filter(p => p.category === 'lieux').length }
 ]
 
-const artists = [
-  { key: 'all', label: 'Tous les artistes', count: photos.length },
-  { key: 'Charlotte Planchou', label: 'Charlotte Planchou', count: photos.filter(p => p.artist === 'Charlotte Planchou').length },
-  { key: 'Jacky Terrasson', label: 'Jacky Terrasson', count: photos.filter(p => p.artist === 'Jacky Terrasson').length },
-  { key: 'Florin Gugulica', label: 'Florin Gugulica', count: photos.filter(p => p.artist === 'Florin Gugulica').length },
-  { key: 'Stefano Di Battista', label: 'Stefano Di Battista', count: photos.filter(p => p.artist === 'Stefano Di Battista').length }
-]
-
 export default function Galerie() {
+  const [selectedYear, setSelectedYear] = useState(2026)
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [selectedArtist, setSelectedArtist] = useState('all')
   const [lightboxImage, setLightboxImage] = useState<typeof photos[0] | null>(null)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
+  // Années disponibles, de la plus récente à la plus ancienne.
+  const years = [...new Set(photos.map(p => p.year))].sort((a, b) => b - a)
+
   const filteredPhotos = photos.filter(photo => {
+    const yearMatch = photo.year === selectedYear
     const categoryMatch = selectedCategory === 'all' || photo.category === selectedCategory
     const artistMatch = selectedArtist === 'all' || photo.artist === selectedArtist
-    return categoryMatch && artistMatch
+    return yearMatch && categoryMatch && artistMatch
   })
+
+  // Réinitialise le filtre artiste quand on change d'année (les artistes diffèrent).
+  const artistsForYear = ['all', ...Array.from(new Set(photos.filter(p => p.year === selectedYear && p.artist).map(p => p.artist)))]
 
   const openLightbox = (photo: typeof photos[0], index: number) => {
     setLightboxImage(photo)
@@ -340,34 +373,56 @@ export default function Galerie() {
 
   return (
     <div className="min-h-screen">
-      <title>Galerie Photos - Jazz en Tech 2025</title>
+      <title>Galerie Photos - Jazz en Tech</title>
       
       {/* Hero Section */}
       <section className="text-white pt-36 pb-8 sm:pt-40 sm:pb-12 md:pt-44 md:pb-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">
-            Les concerts de l'édition 2025 en images
+            Les concerts de l'édition {selectedYear} en images
           </h1>
           <div className="max-w-4xl mx-auto">
-            <p className="text-base sm:text-lg md:text-xl leading-relaxed mb-4" style={{ color: '#f7f3e9' }}>
-              L'édition 2025, qui célébrait les dix ans du festival, a réuni chaque soir des artistes d'exception, 
-              qui ont fait de chaque soirée une fête. Musiciens de haut vol, chanteuses hors du commun et public conquis !
-            </p>
+            {selectedYear === 2026 ? (
+              <p className="text-base sm:text-lg md:text-xl leading-relaxed mb-4" style={{ color: '#f7f3e9' }}>
+                La 11e édition a rendu hommage aux centenaires de Miles Davis et John Coltrane,
+                entre Saint-Génis-des-Fontaines et Céret. Retour en images sur ces soirées d'exception.
+              </p>
+            ) : (
+              <p className="text-base sm:text-lg md:text-xl leading-relaxed mb-4" style={{ color: '#f7f3e9' }}>
+                L'édition 2025, qui célébrait les dix ans du festival, a réuni chaque soir des artistes d'exception,
+                qui ont fait de chaque soirée une fête. Musiciens de haut vol, chanteuses hors du commun et public conquis !
+              </p>
+            )}
             <p className="text-sm md:text-base mb-6" style={{ color: '#f7f3e9' }}>
               En voici quelques images.
             </p>
             <p className="text-sm font-medium text-white">
-              Photographies : <strong>© Jacques Martinez</strong>
+              {selectedYear === 2025
+                ? <>Photographies : <strong>© Jacques Martinez</strong></>
+                : <>Photographies réalisées par une bénévole du festival</>}
             </p>
           </div>
+
+          {/* Sélecteur d'année */}
+          <div className="flex items-center justify-center mt-8 gap-3">
+            {years.map(y => (
+              <button
+                key={y}
+                onClick={() => { setSelectedYear(y); setSelectedCategory('all'); setSelectedArtist('all') }}
+                className="px-6 py-2.5 rounded-full text-sm font-bold transition-all"
+                style={selectedYear === y
+                  ? { backgroundColor: '#d4af37', color: '#722f37' }
+                  : { backgroundColor: 'rgba(255,255,255,0.1)', color: '#f7f3e9', border: '1px solid rgba(212,175,55,0.4)' }}
+              >
+                Édition {y}
+              </button>
+            ))}
+          </div>
+
           <div className="flex items-center justify-center mt-6 space-x-4">
             <div className="flex items-center space-x-2 bg-white bg-opacity-10 rounded-full px-4 py-2">
               <Camera className="w-5 h-5 text-white" />
-              <span className="text-sm font-medium" style={{ color: '#f7f3e9' }}>{photos.length} photos</span>
-            </div>
-            <div className="flex items-center space-x-2 bg-white bg-opacity-10 rounded-full px-4 py-2">
-              <Filter className="w-5 h-5 text-white" />
-              <span className="text-sm font-medium" style={{ color: '#f7f3e9' }}>4 artistes</span>
+              <span className="text-sm font-medium" style={{ color: '#f7f3e9' }}>{filteredPhotos.length} photos</span>
             </div>
           </div>
         </div>
@@ -390,7 +445,12 @@ export default function Galerie() {
                   Par catégorie
                 </h3>
                 <div className="flex flex-wrap justify-center gap-2 md:gap-3">
-                  {categories.map((category) => (
+                  {categories.map((category) => {
+                    const count = category.key === 'all'
+                      ? photos.filter(p => p.year === selectedYear).length
+                      : photos.filter(p => p.year === selectedYear && p.category === category.key).length
+                    if (count === 0 && category.key !== 'all') return null
+                    return (
                     <button
                       key={category.key}
                       onClick={() => setSelectedCategory(category.key)}
@@ -410,10 +470,11 @@ export default function Galerie() {
                           color: selectedCategory === category.key ? '#722f37' : '#d4af37'
                         }}
                       >
-                        {category.count}
+                        {count}
                       </span>
                     </button>
-                  ))}
+                    )
+                  })}
                 </div>
               </div>
 
@@ -423,30 +484,36 @@ export default function Galerie() {
                   Par artiste
                 </h3>
                 <div className="flex flex-wrap justify-center gap-2 md:gap-3">
-                  {artists.map((artist) => (
+                  {artistsForYear.map((artistKey) => {
+                    const label = artistKey === 'all' ? 'Tous les artistes' : artistKey
+                    const count = artistKey === 'all'
+                      ? photos.filter(p => p.year === selectedYear).length
+                      : photos.filter(p => p.year === selectedYear && p.artist === artistKey).length
+                    return (
                     <button
-                      key={artist.key}
-                      onClick={() => setSelectedArtist(artist.key)}
+                      key={artistKey}
+                      onClick={() => setSelectedArtist(artistKey)}
                       className={`px-3 md:px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 transform hover:scale-105 ${
-                        selectedArtist === artist.key ? 'shadow-lg' : 'hover:shadow-md'
+                        selectedArtist === artistKey ? 'shadow-lg' : 'hover:shadow-md'
                       }`}
                       style={{
-                        backgroundColor: selectedArtist === artist.key ? '#d4af37' : 'rgba(26, 26, 26, 0.5)',
-                        color: selectedArtist === artist.key ? '#722f37' : '#f7f3e9'
+                        backgroundColor: selectedArtist === artistKey ? '#d4af37' : 'rgba(26, 26, 26, 0.5)',
+                        color: selectedArtist === artistKey ? '#722f37' : '#f7f3e9'
                       }}
                     >
-                      {artist.label}
+                      {label}
                       <span 
                         className="ml-2 px-2 py-1 rounded-full text-xs font-bold"
                         style={{
-                          backgroundColor: selectedArtist === artist.key ? '#722f37' : 'rgba(212, 175, 55, 0.2)',
-                          color: selectedArtist === artist.key ? '#f7f3e9' : '#d4af37'
+                          backgroundColor: selectedArtist === artistKey ? '#722f37' : 'rgba(212, 175, 55, 0.2)',
+                          color: selectedArtist === artistKey ? '#f7f3e9' : '#d4af37'
                         }}
                       >
-                        {artist.count}
+                        {count}
                       </span>
                     </button>
-                  ))}
+                    )
+                  })}
                 </div>
               </div>
             </div>
@@ -516,7 +583,7 @@ export default function Galerie() {
                     {photo.caption}
                   </p>
                   <p className="text-xs" style={{ color: '#b87333' }}>
-                    © Jacques Martinez - {photo.year}
+                    {photo.year === 2025 ? '© Jacques Martinez - 2025' : `Jazz en Tech - ${photo.year}`}
                   </p>
                 </div>
               </div>

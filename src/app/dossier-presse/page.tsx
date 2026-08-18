@@ -13,10 +13,59 @@ export default function DossierPresse() {
 // Années affichées dans la revue de presse. Pour réafficher les éditions
 // précédentes, ajouter leur année ici (ex. [2026, 2025, 2024]). Les articles
 // restent dans le code, ils sont simplement masqués tant que leur année n'y est pas.
-const ANNEES_AFFICHEES = [2026]
+// Années affichées dans la revue de presse (de la plus récente à la plus ancienne).
+const ANNEES_AFFICHEES = [2026, 2025, 2024]
 
 const coupuresPresse = [
   // ARTICLES 2026 (les plus récents)
+  {
+    id: 33,
+    journal: "Le Travailleur Catalan",
+    date: "31 juillet 2026",
+    titre: "Jazz en Tech, l'édition du centenaire",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/v1786969173/Travailleur-catalan.pdf",
+    description: "La 11e édition de Jazz en Tech célèbre les centenaires de Miles Davis et John Coltrane, entre Saint-Génis-des-Fontaines et Céret."
+  },
+  {
+    id: 34,
+    journal: "Jazz News",
+    date: "1 juillet 2026",
+    titre: "Jazz en Tech 2026 (publicité)",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/v1786969170/Pub-Jazz-news.pdf",
+    description: "Annonce de la 11e édition du festival Jazz en Tech dans Jazz News."
+  },
+  {
+    id: 35,
+    journal: "Jazz Magazine",
+    date: "1 juillet 2026",
+    titre: "Jazz en Tech 2026 (publicité)",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/v1786969170/Pub-Jazz-magazine.pdf",
+    description: "Annonce de la 11e édition du festival Jazz en Tech dans Jazz Magazine."
+  },
+  {
+    id: 36,
+    journal: "Jazz News",
+    date: "1 juillet 2026",
+    titre: "Louise Knobil, l'étoile montante du jazz helvétique",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/v1786969168/Knobil-Jazz_news.pdf",
+    description: "Portrait de la contrebassiste et chanteuse Louise Knobil, en concert à Saint-Génis-des-Fontaines pour Jazz en Tech 2026."
+  },
+  {
+    id: 37,
+    journal: "Jazz Magazine",
+    date: "1 juillet 2026",
+    titre: "Interview d'Alain Brunet, président de Jazz en Tech",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/v1786969167/Interview-Alain-Jazz-magazine.pdf",
+    description: "Le président du festival revient sur la programmation et l'esprit de l'édition 2026, hommage à Miles Davis et John Coltrane."
+  },
+  {
+    id: 38,
+    journal: "Jazz Magazine",
+    date: "1 juillet 2026",
+    titre: "Dal Sasso Big Band à Céret",
+    image: "https://res.cloudinary.com/dpgfensnv/image/upload/v1786969167/Dal_Sasso-Jazz_Magazine.pdf",
+    description: "Le Dal Sasso Big Band présente « Africa Brass », hommage à John Coltrane, en concert à Céret le 6 août pour Jazz en Tech."
+  },
   {
     id: 30,
     journal: "L'Indépendant",
@@ -234,6 +283,13 @@ const coupuresPresse = [
     .filter((a) => ANNEES_AFFICHEES.includes(anneeDe(a.date)))
     .sort((a, b) => cleDate(b.date) - cleDate(a.date))
 
+  // Regroupement par année, pour afficher une revue de presse distincte par édition.
+  const anneesPresse = ANNEES_AFFICHEES.filter((an) =>
+    coupuresTriees.some((a) => anneeDe(a.date) === an)
+  )
+  const articlesParAnnee = (an: number) =>
+    coupuresTriees.filter((a) => anneeDe(a.date) === an)
+
   const citations = [
     {
       texte: "Un trésor de la musique brésilienne conçu en France",
@@ -363,67 +419,76 @@ const coupuresPresse = [
           </section>
           )}
   
-          {/* Revue de presse - TRIÉE PAR ORDRE CHRONOLOGIQUE */}
+          {/* Revue de presse — une section distincte par édition (année) */}
           <section className="mb-8 md:mb-12">
             <div className="flex items-center mb-6">
               <ImageIcon className="w-6 h-6 mr-3" style={{ color: '#f7f3e9' }} />
               <h2 className="text-xl md:text-2xl font-bold" style={{ color: '#f7f3e9' }}>Revue de presse</h2>
             </div>
-            
-            {/* Articles avec images - ORDRE CHRONOLOGIQUE DÉCROISSANT */}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              {coupuresTriees.map((article) => {
-                // Les articles PDF ne s'affichent pas dans <Image>. Cloudinary
-                // génère l'aperçu de la première page en remplaçant .pdf par .jpg
-                // (transformation pg_1 = page 1). Le lien « Voir en grand » pointe,
-                // lui, vers le PDF d'origine.
-                const isPdf = article.image.toLowerCase().endsWith('.pdf')
-                const vignette = isPdf
-                  ? article.image.replace('/upload/', '/upload/pg_1,f_jpg,q_auto/').replace(/\.pdf$/i, '.jpg')
-                  : article.image
-                return (
-                <div key={article.id} className="rounded-xl p-4 md:p-6 transition-shadow" style={{ backgroundColor: 'rgba(26, 26, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.2)' }}>
-                  <div className="relative mb-4 rounded-lg overflow-hidden" style={{ height: '250px' }}>
-                    <Image 
-                      src={vignette}
-                      alt={article.titre}
-                      fill
-                      className="object-contain"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                  </div>
-                  
-                  <div className="mb-3">
-                    <span 
-                      className="inline-block px-2 py-1 rounded text-xs font-medium"
-                      style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)', color: '#f7f3e9' }}
-                    >
-                      {article.journal}
-                    </span>
-                    <span className="text-xs text-stone-300 ml-2">{article.date}</span>
-                  </div>
-                  
-                  <h3 className="font-bold text-sm md:text-base mb-2 line-clamp-2" style={{ color: '#f7f3e9' }}>
-                    {article.titre}
-                  </h3>
-                  <p className="text-xs md:text-sm text-stone-300 mb-4 line-clamp-3">
-                    {article.description}
-                  </p>
-                  
-                  <a 
-                    href={article.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs md:text-sm font-medium hover:underline flex items-center"
-                    style={{ color: '#f7f3e9' }}
-                  >
-                    <ExternalLink className="w-4 h-4 mr-1" />
-                    Voir en grand
-                  </a>
+
+            {anneesPresse.map((annee) => (
+              <div key={annee} className="mb-10 md:mb-14">
+                {/* Titre de l'édition */}
+                <h3
+                  className="text-lg md:text-xl font-bold mb-5 pb-2"
+                  style={{ color: '#d4af37', borderBottom: '1px solid rgba(212, 175, 55, 0.3)' }}
+                >
+                  Édition {annee}
+                </h3>
+
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                  {articlesParAnnee(annee).map((article) => {
+                    // Les articles PDF ne s'affichent pas dans <Image>. Cloudinary
+                    // génère l'aperçu de la première page en remplaçant .pdf par .jpg.
+                    const isPdf = article.image.toLowerCase().endsWith('.pdf')
+                    const vignette = isPdf
+                      ? article.image.replace('/upload/', '/upload/pg_1,f_jpg,q_auto/').replace(/\.pdf$/i, '.jpg')
+                      : article.image
+                    return (
+                    <div key={article.id} className="rounded-xl p-4 md:p-6 transition-shadow" style={{ backgroundColor: 'rgba(26, 26, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.2)' }}>
+                      <div className="relative mb-4 rounded-lg overflow-hidden" style={{ height: '250px' }}>
+                        <Image 
+                          src={vignette}
+                          alt={article.titre}
+                          fill
+                          className="object-contain"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        />
+                      </div>
+                      
+                      <div className="mb-3">
+                        <span 
+                          className="inline-block px-2 py-1 rounded text-xs font-medium"
+                          style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)', color: '#f7f3e9' }}
+                        >
+                          {article.journal}
+                        </span>
+                        <span className="text-xs text-stone-300 ml-2">{article.date}</span>
+                      </div>
+                      
+                      <h3 className="font-bold text-sm md:text-base mb-2 line-clamp-2" style={{ color: '#f7f3e9' }}>
+                        {article.titre}
+                      </h3>
+                      <p className="text-xs md:text-sm text-stone-300 mb-4 line-clamp-3">
+                        {article.description}
+                      </p>
+                      
+                      <a 
+                        href={article.image}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs md:text-sm font-medium hover:underline flex items-center"
+                        style={{ color: '#f7f3e9' }}
+                      >
+                        <ExternalLink className="w-4 h-4 mr-1" />
+                        Voir en grand
+                      </a>
+                    </div>
+                    )
+                  })}
                 </div>
-                )
-              })}
-            </div>
+              </div>
+            ))}
           </section>
   
           {/* Contact presse */}
