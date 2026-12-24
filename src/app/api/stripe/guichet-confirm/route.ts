@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { ConvexHttpClient } from 'convex/browser'
+import { CONVEX_SECRET } from '@/lib/convexServer'
 import { api } from '../../../../../convex/_generated/api'
 import { verifySession } from '@/lib/auth'
 import { createBilletwebMultiOrder, CartLine } from '@/lib/billetweb'
@@ -51,7 +52,7 @@ export async function POST(req: NextRequest) {
   const lockKey = `lock:guichet:${sessionId}`
   let acquired = false
   try {
-    const claim = await convex.mutation(api.settings.claim, { key: lockKey })
+    const claim = await convex.mutation(api.settings.claim, { secret: CONVEX_SECRET, key: lockKey })
     acquired = !!claim?.acquired
   } catch (e) {
     console.error('[guichet-confirm] verrou Convex indisponible', e)
@@ -94,7 +95,7 @@ export async function POST(req: NextRequest) {
   if (!result.ok) {
     console.error('[guichet-confirm] Billets non créés après paiement:', result.error)
     // On relâche le verrou : un nouvel essai doit rester possible.
-    try { await convex.mutation(api.settings.release, { key: lockKey }) } catch {}
+    try { await convex.mutation(api.settings.release, { secret: CONVEX_SECRET, key: lockKey }) } catch {}
     return NextResponse.json({ error: result.error, billetweb_raw: result.raw }, { status: 502 })
   }
 

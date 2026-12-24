@@ -1,7 +1,9 @@
 // PATH: src/app/api/newsletter/route.ts
 import { NextRequest, NextResponse } from 'next/server'
+import { verifySession } from '@/lib/auth'
 import { Resend } from 'resend'
 import { ConvexHttpClient } from 'convex/browser'
+import { CONVEX_SECRET } from '@/lib/convexServer'
 import { api } from '../../../../convex/_generated/api'
 
 const BREVO_API_KEY = process.env.BREVO_API_KEY
@@ -64,6 +66,7 @@ async function sendWithResend(email: string, subject: string, html: string): Pro
 }
 
 export async function POST(req: NextRequest) {
+  if (!(await verifySession())) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   const { subject, html, recipients, sentBy } = await req.json()
   if (!subject || !html || !recipients?.length) return NextResponse.json({ error: 'Champs manquants' }, { status: 400 })
 
@@ -92,7 +95,7 @@ export async function POST(req: NextRequest) {
   const sentEmails = results.filter(r => r.status === 'sent').map(r => r.email)
   if (sentEmails.length > 0) {
     try {
-      await convex.mutation(api.clients.recordCampaignSent, {
+      await convex.mutation(api.clients.recordCampaignSent, { secret: CONVEX_SECRET,
         subject,
         body: html,
         sentBy: sentBy || 'inconnu',

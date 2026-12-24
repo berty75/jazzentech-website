@@ -1,10 +1,12 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { assertServer } from "./serverAuth";
 
 // Liste tous les clients
 export const listClients = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { secret: v.string() },
+  handler: async (ctx, args) => {
+    assertServer(args.secret);
     return await ctx.db
       .query("clients")
       .withIndex("by_email")
@@ -15,6 +17,7 @@ export const listClients = query({
 // Import batch depuis CSV Billetweb
 export const importClients = mutation({
   args: {
+    secret: v.string(),
     clients: v.array(v.object({
       firstName: v.string(),
       lastName: v.string(),
@@ -25,6 +28,7 @@ export const importClients = mutation({
     })),
   },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     let imported = 0;
     let updated = 0;
 
@@ -69,8 +73,9 @@ export const importClients = mutation({
 
 // Désabonnement
 export const unsubscribeClient = mutation({
-  args: { email: v.string() },
+  args: { secret: v.string(), email: v.string() },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const client = await ctx.db
       .query("clients")
       .withIndex("by_email", (q) => q.eq("email", args.email))
@@ -83,8 +88,9 @@ export const unsubscribeClient = mutation({
 
 // Stats clients
 export const getClientStats = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { secret: v.string() },
+  handler: async (ctx, args) => {
+    assertServer(args.secret);
     const clients = await ctx.db.query("clients").collect();
     const active = clients.filter((c) => !c.unsubscribed);
     return {
@@ -100,12 +106,14 @@ export const getClientStats = query({
 // C'est ce qui permet de savoir, le lendemain, qui a déjà reçu quoi.
 export const recordCampaignSent = mutation({
   args: {
+    secret: v.string(),
     subject: v.string(),
     body: v.string(),
     sentBy: v.string(),
     emails: v.array(v.string()),   // uniquement les envois RÉUSSIS
   },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const now = Date.now();
 
     // 1. Horodater chaque contact réellement touché.
@@ -139,8 +147,9 @@ export const recordCampaignSent = mutation({
 
 // Historique des campagnes, de la plus récente à la plus ancienne.
 export const listCampaigns = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { secret: v.string() },
+  handler: async (ctx, args) => {
+    assertServer(args.secret);
     const all = await ctx.db.query("emailCampaigns").collect();
     return all.sort((a, b) => (b.sentAt ?? b.createdAt) - (a.sentAt ?? a.createdAt));
   },

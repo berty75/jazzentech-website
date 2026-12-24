@@ -1,6 +1,8 @@
 // PATH: src/app/api/contacts/import/route.ts
 import { NextRequest, NextResponse } from 'next/server'
+import { verifySession } from '@/lib/auth'
 import { ConvexHttpClient } from 'convex/browser'
+import { CONVEX_SECRET } from '@/lib/convexServer'
 import { api } from '../../../../../convex/_generated/api'
 import { readFile } from 'fs/promises'
 import { resolve } from 'path'
@@ -9,6 +11,7 @@ const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
 const CONTACTS_FILE = resolve(process.cwd(), 'data/contacts.json')
 
 export async function POST(req: NextRequest) {
+  if (!(await verifySession())) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   let contacts = []
 
   try {
@@ -37,7 +40,7 @@ export async function POST(req: NextRequest) {
       ticketCount: c.nb_billets || c.ticketCount || 0,
     }))
 
-    const result = await convex.mutation(api.clients.importClients, { clients: batch })
+    const result = await convex.mutation(api.clients.importClients, { secret: CONVEX_SECRET, clients: batch })
     totalImported += result.imported
     totalUpdated += result.updated
   }

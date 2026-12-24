@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { SignJWT } from 'jose'
 import { Resend } from 'resend'
+import { getSecret } from '@/lib/auth'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
-const SECRET = new TextEncoder().encode(process.env.ADMIN_SECRET || 'jazz-en-tech-secret-change-me')
 
 export async function POST(req: NextRequest) {
   const { email } = await req.json()
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('1h')
-    .sign(SECRET)
+    .sign(getSecret())
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin
   const resetUrl = `${baseUrl}/dashboard/login/reset?token=${token}`

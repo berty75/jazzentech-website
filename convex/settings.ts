@@ -1,13 +1,15 @@
 // PATH: convex/settings.ts
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { assertServer } from "./serverAuth";
 
 // Réglages généraux (clé/valeur). Sert notamment à stocker la signature
 // du président, apposée sur les reçus fiscaux Cerfa.
 
 export const get = query({
-  args: { key: v.string() },
+  args: { secret: v.string(), key: v.string() },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const row = await ctx.db
       .query("settings")
       .withIndex("by_key", (q) => q.eq("key", args.key))
@@ -17,8 +19,9 @@ export const get = query({
 });
 
 export const set = mutation({
-  args: { key: v.string(), value: v.string() },
+  args: { secret: v.string(), key: v.string(), value: v.string() },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const existing = await ctx.db
       .query("settings")
       .withIndex("by_key", (q) => q.eq("key", args.key))
@@ -45,8 +48,9 @@ export const set = mutation({
 // claim(key) renvoie { acquired: true } au premier arrivé, { acquired: false }
 // à tous les suivants. release(key) libère la clé en cas d'échec.
 export const claim = mutation({
-  args: { key: v.string() },
+  args: { secret: v.string(), key: v.string() },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const existing = await ctx.db
       .query("settings")
       .withIndex("by_key", (q) => q.eq("key", args.key))
@@ -64,8 +68,9 @@ export const claim = mutation({
 });
 
 export const release = mutation({
-  args: { key: v.string() },
+  args: { secret: v.string(), key: v.string() },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const existing = await ctx.db
       .query("settings")
       .withIndex("by_key", (q) => q.eq("key", args.key))
@@ -76,8 +81,9 @@ export const release = mutation({
 });
 
 export const remove = mutation({
-  args: { key: v.string() },
+  args: { secret: v.string(), key: v.string() },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const existing = await ctx.db
       .query("settings")
       .withIndex("by_key", (q) => q.eq("key", args.key))

@@ -114,37 +114,37 @@ const nextConfig = {
       
       // Événements avec dates vers programmation
       {
-        source: '/dimanche-:path*',
+        source: '/dimanche-:path(.*)',
         destination: '/programmation',
         permanent: true,
       },
       {
-        source: '/samedi-:path*',
+        source: '/samedi-:path(.*)',
         destination: '/programmation',
         permanent: true,
       },
       {
-        source: '/vendredi-:path*',
+        source: '/vendredi-:path(.*)',
         destination: '/programmation',
         permanent: true,
       },
       {
-        source: '/jeudi-:path*',
+        source: '/jeudi-:path(.*)',
         destination: '/programmation',
         permanent: true,
       },
       {
-        source: '/mercredi-:path*',
+        source: '/mercredi-:path(.*)',
         destination: '/programmation',
         permanent: true,
       },
       {
-        source: '/mardi-:path*',
+        source: '/mardi-:path(.*)',
         destination: '/programmation',
         permanent: true,
       },
       {
-        source: '/lundi-:path*',
+        source: '/lundi-:path(.*)',
         destination: '/programmation',
         permanent: true,
       },

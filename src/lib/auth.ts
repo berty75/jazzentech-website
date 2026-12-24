@@ -1,7 +1,12 @@
 import { SignJWT, jwtVerify } from 'jose'
 import { cookies } from 'next/headers'
 
-const SECRET = new TextEncoder().encode(process.env.ADMIN_SECRET || 'jazz-en-tech-secret-change-me')
+// Pas de clé de repli : sans ADMIN_SECRET, aucune session ne peut être créée ni validée.
+export function getSecret() {
+  const s = process.env.ADMIN_SECRET
+  if (!s) throw new Error('ADMIN_SECRET manquant')
+  return new TextEncoder().encode(s)
+}
 const COOKIE = 'jet-admin-token'
 
 export async function createSession() {
@@ -9,7 +14,7 @@ export async function createSession() {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('7d')
-    .sign(SECRET)
+    .sign(getSecret())
   ;(await cookies()).set(COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
@@ -23,8 +28,9 @@ export async function verifySession(): Promise<boolean> {
   try {
     const token = (await cookies()).get(COOKIE)?.value
     if (!token) return false
-    await jwtVerify(token, SECRET)
-    return true
+    const { payload } = await jwtVerify(token, getSecret())
+    // Un jeton de réinitialisation ne doit pas servir de session.
+    return payload.role === 'admin'
   } catch {
     return false
   }

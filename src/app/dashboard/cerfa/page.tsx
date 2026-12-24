@@ -4,11 +4,10 @@
 import { Download, Send, Loader2, CheckCircle } from 'lucide-react'
 import { useState } from 'react'
 import DashboardShell from '@/components/DashboardShell'
-import { useQuery } from 'convex/react'
-import { api } from '../../../../convex/_generated/api'
+import { useAdminDonations } from '@/hooks/useAdminDonations'
 
 export default function CerfaPage() {
-  const donations = useQuery(api.donations.listDonations)
+  const { donations, refresh } = useAdminDonations()
   const [generating, setGenerating] = useState<string | null>(null)
   const [message, setMessage] = useState('')
 
@@ -24,7 +23,7 @@ export default function CerfaPage() {
       const data = await res.json()
       if (res.ok) {
         setMessage(sendEmail ? 'Cerfa généré et envoyé par email !' : 'Cerfa généré !')
-        // Convex will auto-refresh the donations list
+        refresh()
       } else {
         setMessage(data.error || 'Erreur')
       }

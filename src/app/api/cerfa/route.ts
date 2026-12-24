@@ -1,8 +1,10 @@
 // PATH: src/app/api/cerfa/route.ts
 import { NextRequest, NextResponse } from 'next/server'
+import { verifySession } from '@/lib/auth'
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib'
 import { createHash } from 'crypto'
 import { ConvexHttpClient } from 'convex/browser'
+import { CONVEX_SECRET } from '@/lib/convexServer'
 import { api } from '../../../../convex/_generated/api'
 
 const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
@@ -287,12 +289,13 @@ async function sendCerfaEmail(donation: any, pdfBytes: Uint8Array, hash: string)
 
 // POST: generate cerfa for a donation
 export async function POST(req: NextRequest) {
+  if (!(await verifySession())) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   const { donationId, sendEmail } = await req.json()
 
   // Read donation from Convex
   let donation
   try {
-    donation = await convex.query(api.donations.getDonation, { id: donationId })
+    donation = await convex.query(api.donations.getDonation, { secret: CONVEX_SECRET, id: donationId })
   } catch (err: any) {
     return NextResponse.json({ error: 'Erreur Convex: ' + err.message }, { status: 500 })
   }
@@ -300,12 +303,12 @@ export async function POST(req: NextRequest) {
   if (!donation) return NextResponse.json({ error: 'Don non trouvé' }, { status: 404 })
 
   const hash = generateHash(donation)
-  const signature = await convex.query(api.settings.get, { key: 'president_signature' }).catch(() => null)
+  const signature = await convex.query(api.settings.get, { secret: CONVEX_SECRET, key: 'president_signature' }).catch(() => null)
   const pdfBytes = await generateCerfaPdf(donation, hash, signature)
 
   // Mark as generated in Convex
   try {
-    await convex.mutation(api.donations.markCerfaGenerated, {
+    await convex.mutation(api.donations.markCerfaGenerated, { secret: CONVEX_SECRET,
       donationId: donation._id,
       cerfaHash: hash,
     })
@@ -327,13 +330,14 @@ export async function POST(req: NextRequest) {
 
 // GET: download a cerfa PDF (regenerated on-the-fly)
 export async function GET(req: NextRequest) {
+  if (!(await verifySession())) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   const hash = req.nextUrl.searchParams.get('hash')
   if (!hash) return NextResponse.json({ error: 'Hash manquant' }, { status: 400 })
 
   // Find donation by hash in Convex
   let donations
   try {
-    donations = await convex.query(api.donations.listDonations, {})
+    donations = await convex.query(api.donations.listDonations, { secret: CONVEX_SECRET })
   } catch {
     return NextResponse.json({ error: 'Erreur Convex' }, { status: 500 })
   }
@@ -342,7 +346,7 @@ export async function GET(req: NextRequest) {
   if (!donation) return NextResponse.json({ error: 'Cerfa non trouvé' }, { status: 404 })
 
   // Regenerate PDF on-the-fly (deterministic)
-  const signature = await convex.query(api.settings.get, { key: 'president_signature' }).catch(() => null)
+  const signature = await convex.query(api.settings.get, { secret: CONVEX_SECRET, key: 'president_signature' }).catch(() => null)
   const pdfBytes = await generateCerfaPdf(donation, hash, signature)
 
   return new NextResponse(pdfBytes, {

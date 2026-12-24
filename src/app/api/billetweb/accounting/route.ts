@@ -1,5 +1,6 @@
 // PATH: src/app/api/billetweb/accounting/route.ts
 import { NextRequest, NextResponse } from 'next/server'
+import { verifySession } from '@/lib/auth'
 
 const BASE = 'https://www.billetweb.fr/api'
 
@@ -16,6 +17,7 @@ function creds() {
 //  - Si "edition" est vide     → on filtre par période (start/end) sur toutes les éditions.
 //  - editionsOnly=1            → on renvoie seulement la liste des éditions (chargement initial rapide).
 export async function GET(req: NextRequest) {
+  if (!(await verifySession())) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   const { user, key } = creds()
   if (!user || !key) {
     return NextResponse.json({ error: 'BILLETWEB_USER / BILLETWEB_KEY manquants' }, { status: 500 })

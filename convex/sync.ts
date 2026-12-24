@@ -1,11 +1,13 @@
 // PATH: convex/sync.ts
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { assertServer } from "./serverAuth";
 
 // Récupère le timestamp de la dernière synchro pour une clé donnée
 export const getLastSync = query({
-  args: { key: v.string() },
+  args: { secret: v.string(), key: v.string() },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const row = await ctx.db
       .query("syncState")
       .withIndex("by_key", (q) => q.eq("key", args.key))
@@ -16,8 +18,9 @@ export const getLastSync = query({
 
 // Met à jour le timestamp de la dernière synchro
 export const setLastSync = mutation({
-  args: { key: v.string(), lastSync: v.number() },
+  args: { secret: v.string(), key: v.string(), lastSync: v.number() },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     const row = await ctx.db
       .query("syncState")
       .withIndex("by_key", (q) => q.eq("key", args.key))

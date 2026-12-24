@@ -1,6 +1,8 @@
 // PATH: src/app/api/billetweb/sync/route.ts
 import { NextRequest, NextResponse } from 'next/server'
 import { ConvexHttpClient } from 'convex/browser'
+import { CONVEX_SECRET } from '@/lib/convexServer'
+import { verifySession } from '@/lib/auth'
 import { api } from '../../../../../convex/_generated/api'
 
 const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!)
@@ -78,7 +80,7 @@ async function runSync(full = false) {
   }
 
   // Dernière synchro (pour ne récupérer que les nouveaux, en secondes Unix)
-  const lastSyncMs: number = await convex.query(api.sync.getLastSync, { key: SYNC_KEY })
+  const lastSyncMs: number = await convex.query(api.sync.getLastSync, { secret: CONVEX_SECRET, key: SYNC_KEY })
   const lastUpdateSec = lastSyncMs ? Math.floor(lastSyncMs / 1000) : 0
 
   // Appel API Billetweb : participants tous événements confondus
@@ -137,19 +139,20 @@ async function runSync(full = false) {
   let updated = 0
   for (let i = 0; i < mapped.length; i += 50) {
     const batch = mapped.slice(i, i + 50)
-    const r = await convex.mutation(api.clients.importClients, { clients: batch })
+    const r = await convex.mutation(api.clients.importClients, { secret: CONVEX_SECRET, clients: batch })
     imported += r.imported
     updated += r.updated
   }
 
   // On mémorise l'heure de cette synchro
-  await convex.mutation(api.sync.setLastSync, { key: SYNC_KEY, lastSync: Date.now() })
+  await convex.mutation(api.sync.setLastSync, { secret: CONVEX_SECRET, key: SYNC_KEY, lastSync: Date.now() })
 
   return { ok: true, status: 200, fetched: attendees.length, imported, updated }
 }
 
 // Déclenchement manuel (bouton dashboard)
 export async function POST(req: NextRequest) {
+  if (!(await verifySession())) return NextResponse.json({ ok: false, error: 'Non autorisé' }, { status: 401 })
   const full = new URL(req.url).searchParams.get('full') === '1'
   try {
     const result = await runSync(full)

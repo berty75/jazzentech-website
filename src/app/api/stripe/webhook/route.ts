@@ -2,6 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { ConvexHttpClient } from 'convex/browser'
+import { CONVEX_SECRET } from '@/lib/convexServer'
 import { api } from '../../../../../convex/_generated/api'
 import { createBilletwebMultiOrder, CartLine } from '@/lib/billetweb'
 
@@ -103,7 +104,7 @@ export async function POST(req: NextRequest) {
       const lockKey = `lock:guichet:${session.id}`
       let acquired = false
       try {
-        const claim = await convex.mutation(api.settings.claim, { key: lockKey })
+        const claim = await convex.mutation(api.settings.claim, { secret: CONVEX_SECRET, key: lockKey })
         acquired = !!claim?.acquired
       } catch (e) {
         console.error('[webhook guichet] verrou Convex indisponible', e)
@@ -148,7 +149,7 @@ export async function POST(req: NextRequest) {
         if (!result.ok) {
           // Échec de création : on relâche le verrou pour qu'un nouvel essai
           // (rejeu Stripe ou bouton « Générer les billets ») puisse aboutir.
-          try { await convex.mutation(api.settings.release, { key: lockKey }) } catch {}
+          try { await convex.mutation(api.settings.release, { secret: CONVEX_SECRET, key: lockKey }) } catch {}
 
           await sendEmail(
             ADMIN_EMAIL,
@@ -183,7 +184,7 @@ export async function POST(req: NextRequest) {
         }
       } catch (e: any) {
         console.error('[webhook guichet distant]', e)
-        try { await convex.mutation(api.settings.release, { key: lockKey }) } catch {}
+        try { await convex.mutation(api.settings.release, { secret: CONVEX_SECRET, key: lockKey }) } catch {}
       }
       return NextResponse.json({ received: true })
     }
@@ -211,7 +212,7 @@ export async function POST(req: NextRequest) {
 
       // Sauvegarder dans Convex
       try {
-        await convex.mutation(api.donations.createDonation, {
+        await convex.mutation(api.donations.createDonation, { secret: CONVEX_SECRET,
           firstName: prenom || 'Anonyme',
           lastName: nom || '',
           email: donorEmail,
@@ -231,6 +232,10 @@ export async function POST(req: NextRequest) {
         console.log(`Donation saved to Convex: ${amountEur}€ from ${donorName}`)
       } catch (err: any) {
         console.error('Convex save error:', err.message)
+        // On signale l'échec à Stripe, qui relancera le webhook. Sans risque de
+        // doublon : createDonation ignore un paiement déjà enregistré, et les
+        // emails ne partent qu'après un enregistrement réussi.
+        return NextResponse.json({ error: 'Enregistrement du don impossible' }, { status: 500 })
       }
 
       // 1. Email de remerciement au donateur

@@ -4,12 +4,10 @@
 import Link from 'next/link'
 import { Heart, FileText, Mail, Users, TrendingUp, Euro, Calendar } from 'lucide-react'
 import DashboardShell from '@/components/DashboardShell'
-import { useQuery } from 'convex/react'
-import { api } from '../../../convex/_generated/api'
+import { useAdminDonations } from '@/hooks/useAdminDonations'
 
 export default function DashboardPage() {
-  const stats = useQuery(api.donations.getDashboardStats)
-  const donations = useQuery(api.donations.listDonations)
+  const { stats, donations } = useAdminDonations()
   const recent = donations?.slice(0, 5) || []
 
   const cards = [

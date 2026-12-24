@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { jwtVerify } from 'jose'
 import { writeFile, readFile } from 'fs/promises'
 import { resolve } from 'path'
+import { getSecret } from '@/lib/auth'
 
-const SECRET = new TextEncoder().encode(process.env.ADMIN_SECRET || 'jazz-en-tech-secret-change-me')
 
 export async function POST(req: NextRequest) {
   const { token, password } = await req.json()
@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const { payload } = await jwtVerify(token, SECRET)
+    const { payload } = await jwtVerify(token, getSecret())
     if (payload.type !== 'reset') throw new Error('Invalid token type')
 
     const envPath = resolve(process.cwd(), '.env.local')

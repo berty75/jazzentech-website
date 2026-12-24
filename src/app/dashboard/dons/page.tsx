@@ -4,8 +4,7 @@
 import { Euro, ChevronDown, ChevronUp, Phone, MapPin } from 'lucide-react'
 import { useState } from 'react'
 import DashboardShell from '@/components/DashboardShell'
-import { useQuery } from 'convex/react'
-import { api } from '../../../../convex/_generated/api'
+import { useAdminDonations } from '@/hooks/useAdminDonations'
 
 const paymentLabels: Record<string, string> = {
   card: 'Carte bancaire',
@@ -18,7 +17,7 @@ const paymentLabels: Record<string, string> = {
 }
 
 export default function DonsPage() {
-  const donations = useQuery(api.donations.listDonations)
+  const { donations } = useAdminDonations()
   const [expanded, setExpanded] = useState<string | null>(null)
 
   const total = donations?.reduce((s, d) => s + d.amountEur, 0) || 0

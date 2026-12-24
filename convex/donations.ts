@@ -1,10 +1,12 @@
 // PATH: convex/donations.ts
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
+import { assertServer } from "./serverAuth";
 
 // Créer un don après paiement Stripe réussi
 export const createDonation = mutation({
   args: {
+    secret: v.string(),
     firstName: v.string(),
     lastName: v.string(),
     email: v.string(),
@@ -23,6 +25,8 @@ export const createDonation = mutation({
     displayName: v.boolean(),
   },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
+    const { secret: _secret, ...data } = args;
     // Vérifie le doublon Stripe
     const existing = await ctx.db
       .query("donations")
@@ -31,7 +35,7 @@ export const createDonation = mutation({
     if (existing) return existing._id;
 
     const id = await ctx.db.insert("donations", {
-      ...args,
+      ...data,
       cerfaGenerated: false,
       createdAt: Date.now(),
     });
@@ -62,10 +66,12 @@ export const createDonation = mutation({
 // Marquer le Cerfa comme généré
 export const markCerfaGenerated = mutation({
   args: {
+    secret: v.string(),
     donationId: v.id("donations"),
     cerfaHash: v.string(),
   },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     await ctx.db.patch(args.donationId, {
       cerfaGenerated: true,
       cerfaHash: args.cerfaHash,
@@ -76,8 +82,9 @@ export const markCerfaGenerated = mutation({
 
 // Liste tous les dons (dashboard)
 export const listDonations = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { secret: v.string() },
+  handler: async (ctx, args) => {
+    assertServer(args.secret);
     return await ctx.db
       .query("donations")
       .withIndex("by_date")
@@ -88,8 +95,9 @@ export const listDonations = query({
 
 // Stats globales pour le dashboard
 export const getDashboardStats = query({
-  args: {},
-  handler: async (ctx) => {
+  args: { secret: v.string() },
+  handler: async (ctx, args) => {
+    assertServer(args.secret);
     const donations = await ctx.db.query("donations").collect();
     const succeeded = donations.filter((d) => d.stripeStatus === "succeeded");
 
@@ -125,8 +133,9 @@ export const getDashboardStats = query({
 
 // Un seul don par ID
 export const getDonation = query({
-  args: { id: v.id("donations") },
+  args: { secret: v.string(), id: v.id("donations") },
   handler: async (ctx, args) => {
+    assertServer(args.secret);
     return await ctx.db.get(args.id);
   },
 });

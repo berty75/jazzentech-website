@@ -1,5 +1,6 @@
 // PATH: src/app/api/upload-image/route.ts
 import { NextRequest, NextResponse } from 'next/server'
+import { verifySession } from '@/lib/auth'
 
 const CLOUD_NAME = 'dpgfensnv'
 const UPLOAD_PRESET = process.env.CLOUDINARY_UPLOAD_PRESET || 'newsletter_uploads'
@@ -9,6 +10,7 @@ const API_SECRET = process.env.CLOUDINARY_API_SECRET
 const MAX_SIZE = 500 * 1024 // 500 KB
 
 export async function POST(req: NextRequest) {
+  if (!(await verifySession())) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   try {
     const formData = await req.formData()
     const file = formData.get('file') as File | null
