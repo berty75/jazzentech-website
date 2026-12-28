@@ -22,7 +22,7 @@ export default function DashboardPage() {
       <div className="p-4 sm:p-6 md:p-10">
         <div className="mb-6 md:mb-8">
           <h2 className="text-xl md:text-2xl" style={{ fontWeight: 700, color: '#1a1a1a' }}>Bonjour, Alain 👋</h2>
-          <p style={{ fontSize: '14px', color: '#888', marginTop: '4px' }}>Vue d&apos;ensemble du festival Jazz en Tech 2026</p>
+          <p style={{ fontSize: '14px', color: '#888', marginTop: '4px' }}>Vue d&apos;ensemble du festival Jazz en Tech 2027</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4 mb-6 md:mb-8">

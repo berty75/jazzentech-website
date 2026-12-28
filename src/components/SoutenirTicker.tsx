@@ -6,12 +6,12 @@ import Link from 'next/link'
 import { Heart, X } from 'lucide-react'
 
 const MESSAGES = [
-  '🎺 Soutenez Jazz en Tech 2026',
-  '♪ 11ème édition — 5, 6, 7 & 8 août à Céret',
-  '🎷 Hommage Miles Davis & John Coltrane — centenaire',
+  '🎺 Soutenez Jazz en Tech 2027',
+  '♪ 12ème édition — Saint-Génis-des-Fontaines les 24, 25 et 26 juillet',
+  '🎷 Céret les 3, 4, 5, 6 et 7 août',
   '❤️ Don déductible à 66 % de vos impôts',
   '🎵 Association loi 1901 — 100 % bénévoles',
-  '🌟 Aidez-nous à financer cette édition anniversaire',
+  '🌟 Aidez-nous à financer cette 12ème édition',
 ]
 
 const TRACK = [...MESSAGES, ...MESSAGES]
@@ -27,6 +27,7 @@ export default function SoutenirTicker() {
 
     const handleScroll = () => setIsScrolled(window.scrollY > 50)
     const handleResize = () => setIsMobile(window.innerWidth < 768)
+    handleScroll()
     window.addEventListener('scroll', handleScroll)
     window.addEventListener('resize', handleResize)
     handleResize()
@@ -40,15 +41,17 @@ export default function SoutenirTicker() {
 
   if (dismissed) return null
 
-  const topOffset = isScrolled ? '5.5rem' : '7rem'
-
   return (
     <div
-      className="fixed right-0 z-40 overflow-hidden transition-all duration-500"
+      className="fixed right-0 z-40 overflow-hidden transition-all duration-300"
+      aria-hidden={isScrolled}
       style={{
-        top: topOffset,
-        left: isMobile ? '0px' : (isScrolled ? '0px' : '190px'),
-        borderRadius: (isMobile || isScrolled) ? '0' : '16px 0 0 16px',
+        top: '7rem',
+        left: isMobile ? '0px' : '190px',
+        borderRadius: isMobile ? '0' : '16px 0 0 16px',
+        // Visible seulement tout en haut de la page : il s'efface dès qu'on descend.
+        opacity: isScrolled ? 0 : 1,
+        visibility: isScrolled ? 'hidden' : 'visible',
         background: 'linear-gradient(90deg, rgba(114,47,55,0.97) 0%, rgba(26,10,14,0.97) 50%, rgba(114,47,55,0.97) 100%)',
         borderBottom: '1px solid rgba(212, 175, 55, 0.5)',
         height: '3.25rem',

@@ -91,14 +91,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  const artistSlugs = ['erik-truffaz', 'ladyva', 'dal-sasso', 'akpe-motion', 'cecile-recchia', 'knobil-trio', 'harmonie-ceret', 'andre-mallau-quartet', 'karla-harris-quartet', 'lisa-jazz-trio', 'florin-gugulica-quartet', 'gavin-hackett-quintet', 'triton-66-quintet']
-  const artistPages = artistSlugs.map((slug) => ({
-    url: `${baseUrl}/artistes/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
-
   return [
     ...staticPages,
     {
@@ -107,6 +99,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
-    ...artistPages,
   ]
 }

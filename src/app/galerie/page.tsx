@@ -318,6 +318,8 @@ const categories = [
 ]
 
 export default function Galerie() {
+  // Les archives restent masquées tant que le visiteur ne les demande pas.
+  const [showArchives, setShowArchives] = useState(false)
   const [selectedYear, setSelectedYear] = useState(2026)
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [selectedArtist, setSelectedArtist] = useState('all')
@@ -370,6 +372,42 @@ export default function Galerie() {
     window.addEventListener('keydown', handleKeyPress)
     return () => window.removeEventListener('keydown', handleKeyPress)
   }, [lightboxImage, currentImageIndex, filteredPhotos])
+
+  if (!showArchives) {
+    return (
+      <div className="min-h-screen">
+        <title>Galerie Photos - Jazz en Tech</title>
+        <section className="text-white pt-36 pb-16 sm:pt-40 md:pt-44 md:pb-24">
+          <div className="container mx-auto px-4 text-center">
+            <Camera className="w-12 h-12 mx-auto mb-5" style={{ color: '#d4af37' }} aria-hidden="true" />
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">
+              Galerie photos 2027
+            </h1>
+            <p className="text-base sm:text-lg max-w-2xl mx-auto mb-8" style={{ color: '#f7f3e9' }}>
+              Les photos de la 12ème édition seront publiées pendant et après le festival.
+            </p>
+            <Link
+              href="/programmation"
+              className="inline-block px-6 md:px-8 py-3 md:py-4 rounded-xl font-bold text-base md:text-lg shadow-xl transition-all duration-300 transform hover:scale-105"
+              style={{ backgroundColor: '#d4af37', color: '#1a1a1a' }}
+            >
+              Découvrir le programme 2027
+            </Link>
+            <div className="mt-10">
+              <button
+                type="button"
+                onClick={() => { setShowArchives(true); window.scrollTo(0, 0) }}
+                className="text-sm md:text-base font-medium underline underline-offset-4 hover:opacity-80"
+                style={{ color: '#d4af37' }}
+              >
+                Voir les photos des éditions précédentes
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen">
@@ -613,7 +651,7 @@ export default function Galerie() {
                 color: '#1a1a1a'
               }}
             >
-              Découvrir la programmation 2025
+              Découvrir le programme 2027
             </Link>
           </div>
         </div>

@@ -21,8 +21,8 @@ export async function POST(req: NextRequest) {
           currency: 'eur',
           unit_amount: Math.round(amount * 100),
           product_data: {
-            name: 'Don Jazz en Tech 2026',
-            description: `Don de ${amount} € — Festival Jazz en Tech, 11ème édition`,
+            name: 'Don Jazz en Tech 2027',
+            description: `Don de ${amount} € — Festival Jazz en Tech, 12ème édition`,
           },
         },
         quantity: 1,

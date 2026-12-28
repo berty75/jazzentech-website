@@ -6,8 +6,8 @@ import DonateButton from '@/components/DonateButton'
 import DonateCustom from '@/components/DonateCustom'
 
 export const metadata: Metadata = {
-  title: 'Soutenir Jazz en Tech 2026',
-  description: 'Soutenez la 11ème édition du festival Jazz en Tech. Dons via HelloAsso, déduction fiscale 66%, contreparties exclusives.'
+  title: 'Soutenir le festival',
+  description: 'Soutenez la 12ème édition du festival Jazz en Tech. Dons via HelloAsso, déduction fiscale 66%, contreparties exclusives.'
 }
 
 const paliers = [
@@ -103,12 +103,11 @@ export default function SoutenirPage() {
               ❤️ Soutenez le festival — Paiement sécurisé Stripe
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 leading-tight text-white">
-              Soutenez Jazz en Tech 2026
+              Soutenez Jazz en Tech 2027
             </h1>
             <p className="text-base sm:text-lg md:text-xl text-warm-cream leading-relaxed max-w-2xl mx-auto mb-6">
-              La 11ème édition a besoin de vous. Notre mécène principal ne peut cette année 
-              renouveler son soutien. Chaque don, quel qu&apos;en soit le montant, 
-              est décisif pour la réalisation de cette édition anniversaire.
+              La 12ème édition se prépare et a besoin de vous. Chaque don, quel qu&apos;en
+              soit le montant, contribue à sa réalisation.
             </p>
             {/* Déduction fiscale */}
             <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl"
@@ -251,7 +250,7 @@ export default function SoutenirPage() {
       <section className="py-8 md:py-12">
         <div className="container mx-auto px-4 text-center">
           <p className="text-stone-400 text-sm mb-4">
-            Pour en savoir plus sur le festival et la programmation 2026
+            Pour en savoir plus sur le festival et les dates 2027
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link href="/mot-du-president"

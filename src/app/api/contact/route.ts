@@ -182,7 +182,7 @@ export async function POST(request: NextRequest) {
           <tr>
             <td style="background-color: #722f37; padding: 20px 30px; text-align: center;">
               <p style="margin: 0; color: #f7f3e9; font-size: 14px;">
-                🎵 <strong>Festival Jazz en Tech 2025</strong> 🎵
+                🎵 <strong>Festival Jazz en Tech 2027</strong> 🎵
               </p>
               <p style="margin: 5px 0 0 0; color: #d4af37; font-size: 12px;">
                 Céret et Saint-Génis-des-Fontaines (66) • www.jazzentech.com

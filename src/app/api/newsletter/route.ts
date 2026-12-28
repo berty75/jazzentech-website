@@ -28,8 +28,8 @@ function wrapInEmailTemplate(content: string): string {
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
         <tr><td style="background:linear-gradient(135deg,#722f37,#b87333,#d4af37);padding:32px 24px;text-align:center;border-radius:12px 12px 0 0;">
           <img src="https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_120/jazz_en_tech_logo_smkogd.png" width="60" height="60" alt="Jazz en Tech" style="display:block;margin:0 auto 12px;" />
-          <h1 style="color:#ffffff;margin:0;font-size:24px;font-weight:700;font-family:Georgia,serif;">Jazz en Tech 2026</h1>
-          <p style="color:rgba(255,255,255,0.85);margin:8px 0 0;font-size:14px;">11ème édition — Céret &amp; Saint-Génis-des-Fontaines</p>
+          <h1 style="color:#ffffff;margin:0;font-size:24px;font-weight:700;font-family:Georgia,serif;">Jazz en Tech 2027</h1>
+          <p style="color:rgba(255,255,255,0.85);margin:8px 0 0;font-size:14px;">12ème édition — Céret &amp; Saint-Génis-des-Fontaines</p>
         </td></tr>
         <tr><td style="background-color:#ffffff;padding:32px 28px;border-left:1px solid #e5e2dc;border-right:1px solid #e5e2dc;border-bottom:1px solid #e5e2dc;border-radius:0 0 12px 12px;font-size:15px;line-height:1.7;color:#333333;">
           ${styledContent}

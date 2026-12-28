@@ -236,7 +236,7 @@ async function sendCerfaEmail(donation: any, pdfBytes: Uint8Array, hash: string)
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px;">
 <table width="600" style="max-width:600px;">
 <tr><td style="background:linear-gradient(135deg,#722f37,#b87333,#d4af37);padding:32px 24px;text-align:center;border-radius:12px 12px 0 0;">
-<h1 style="color:#fff;margin:0;font-size:22px;font-family:Georgia,serif;">Jazz en Tech 2026</h1>
+<h1 style="color:#fff;margin:0;font-size:22px;font-family:Georgia,serif;">Jazz en Tech</h1>
 <p style="color:rgba(255,255,255,0.85);margin:8px 0 0;font-size:13px;">Recu fiscal</p>
 </td></tr>
 <tr><td style="background:#fff;padding:32px 28px;border:1px solid #e5e2dc;border-top:none;border-radius:0 0 12px 12px;">
@@ -262,7 +262,7 @@ async function sendCerfaEmail(donation: any, pdfBytes: Uint8Array, hash: string)
         body: JSON.stringify({
           sender: { name: 'Jazz en Tech', email: 'noreply@jazzentech.com' },
           to: [{ email: donation.email }],
-          subject: 'Votre recu fiscal -- Jazz en Tech 2026',
+          subject: 'Votre recu fiscal -- Jazz en Tech',
           htmlContent: html,
           attachment: [{ content: pdfBase64, name: `cerfa-jazz-en-tech-${amount}eur.pdf` }],
         }),
@@ -279,7 +279,7 @@ async function sendCerfaEmail(donation: any, pdfBytes: Uint8Array, hash: string)
       await resend.emails.send({
         from: 'Jazz en Tech <noreply@jazzentech.com>',
         to: donation.email,
-        subject: 'Votre recu fiscal -- Jazz en Tech 2026',
+        subject: 'Votre recu fiscal -- Jazz en Tech',
         html,
         attachments: [{ filename: `cerfa-jazz-en-tech-${amount}eur.pdf`, content: pdfBase64 }],
       })

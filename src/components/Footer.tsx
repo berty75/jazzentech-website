@@ -150,7 +150,7 @@ function Footer() {
         <div className="mt-8 pt-8" style={{ borderTop: '1px solid #722f37' }}>
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-sm mb-4 md:mb-0" style={{ color: '#f7f3e9' }}>
-              © 2026 Jazz en Tech. Tous droits réservés.
+              © 2027 Jazz en Tech. Tous droits réservés.
             </p>
             <nav aria-label="Liens légaux">
               <div className="flex space-x-6 text-sm">

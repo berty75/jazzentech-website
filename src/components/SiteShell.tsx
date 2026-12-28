@@ -25,7 +25,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Header />
-      <SoutenirTicker />
+      {/* Bandeau défilant : page d'accueil uniquement */}
+      {pathname === '/accueil' && <SoutenirTicker />}
       <div className="block md:hidden h-[3.25rem] flex-shrink-0" />
       <div className="hidden md:block h-2 flex-shrink-0" />
       <HeroLogo />

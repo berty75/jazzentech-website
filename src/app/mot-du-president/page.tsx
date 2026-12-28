@@ -1,12 +1,30 @@
-import { Music, Calendar, MapPin, Heart, Users } from 'lucide-react'
+// PATH: src/app/mot-du-president/page.tsx
+import { Music, Calendar } from 'lucide-react'
 import { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { EDITION } from '@/lib/edition'
 
 export const metadata: Metadata = {
-  title: 'Mot du Président - Jazz en Tech 2026',
-  description: 'Message du président Alain Brunet pour la 11ème édition du festival Jazz en Tech 2026 — hommage à Miles Davis et John Coltrane.'
+  title: 'Mot du Président',
+  description: 'Message du président Alain Brunet pour la 12ème édition du festival Jazz en Tech, en 2027.'
 }
+
+// Lettre d'Alain Brunet, édition 2027 — reproduite mot pour mot, ne pas corriger.
+const TITRE_LETTRE = "Jazz en Tech : bientôt 2027 et tous les jazz en fête !"
+const LETTRE = [
+  "Chers ami.e.s fidèles de Jazz en Tech,",
+  "Toute l’équipe de votre festival se joint à moi pour vous souhaiter une heureuse année 2027.",
+  "De notre côté, nous savons ce que vous nous avez apporté comme joies en 2026. En venant nombreux, en nous faisant partager votre enthousiasme…",
+  "Cela nous a donné de grandes ambitions pour 2027, croyez-le bien.",
+  "L’édition nouvelle se prépare très activement. Elle aura une ampleur plus grande que celle qui vient de s’achever, tant dans la programmation que dans la durée.",
+  "Elle vous sera dévoilée dans quelques jours ; surveillez bien votre messagerie ! (Si vous êtes déjà venus et si nous détenons votre adresse bien sûr) et encore plus notre site qui va prendre de nouvelles couleurs très prochainement.",
+  "Je peux vous dire aujourd’hui que nous aurons le plaisir d’accueillir des musiciens venus d’outre-Atlantique et qui marquent de leurs talents exceptionnels l’histoire du jazz !",
+  "Jazz en Tech sera désormais par trois fois (au lieu de deux) au magnifique cloître de Saint-Génis-des-Fontaines (24,25,26 juillet) et aussi pendant cinq soirs à Céret (au lieu de quatre). Le premier toujours place de la République mais les suivants dans les historiques arènes de la ville. Et n’oubliez-pas qu’à Céret le jazz est présent tous les jours, (3, 4, 5, 6, 7 août) dans les plus beaux endroits de la ville pour des concerts gratuits, presque toute la journée.",
+  "Enfin, sachez que nos tarifs seront toujours les moins chers que vous puissiez trouver cet été pour écouter les groupes exceptionnels que nous vous proposons. Et, en plus, vous pourrez profiter de préventes avec des réductions significatives et de pass pour 2,3,4 concerts",
+  "Jazz en Tech se veut un festival de grande qualité : ouvert à toutes et à tous. Cela fait partie de notre conception de la culture mais aussi, du jazz lui-même.",
+  "A très bientôt",
+]
 
 export default function MotDuPresident() {
   return (
@@ -14,21 +32,21 @@ export default function MotDuPresident() {
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
-        <div className="text-white pt-36 pb-8 sm:pt-40 sm:pb-12 md:pt-44 md:pb-16 lg:pb-20">
+        <div className="text-white pt-36 pb-6 sm:pt-40 md:pt-52 md:pb-8">
           <div className="container mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div>
+            <div className="max-w-6xl mx-auto grid lg:grid-cols-3 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-2">
                 <div
                   className="inline-block px-3 md:px-4 py-2 rounded-full font-bold text-xs md:text-sm mb-4"
                   style={{ backgroundColor: '#d4af37', color: '#1a1a1a' }}
                 >
-                  🎺 11ème édition — 2026
+                  🎺 12ème édition — 2027
                 </div>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 leading-tight text-white">
                   Mot du Président
                 </h1>
                 <p className="text-base sm:text-lg text-warm-cream leading-relaxed mb-4">
-                  Cher(e)s ami(e)s de Jazz en Tech
+                  {TITRE_LETTRE}
                 </p>
                 <div className="flex items-center space-x-3 md:space-x-4">
                   <div className="w-10 h-10 md:w-12 md:h-12 bg-jazz-gold bg-opacity-20 rounded-full flex items-center justify-center">
@@ -55,7 +73,7 @@ export default function MotDuPresident() {
                     style={{ color: '#1a1a1a' }}
                   >
                     <div className="text-center">
-                      <div className="text-xs">11ème</div>
+                      <div className="text-xs">12ème</div>
                       <div className="text-xs">édition</div>
                     </div>
                   </div>
@@ -67,7 +85,7 @@ export default function MotDuPresident() {
       </section>
 
       {/* Lettre complète */}
-      <section className="py-12 md:py-20">
+      <section className="pt-4 pb-12 md:pb-20">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
@@ -75,96 +93,31 @@ export default function MotDuPresident() {
               {/* Texte principal — mot pour mot */}
               <div className="lg:col-span-2 space-y-6">
 
-                {/* Lettre du président — édition 2026 (verbatim) */}
+                {/* Lettre du président — édition 2027 (verbatim) */}
                 <div
                   className="rounded-2xl p-6 md:p-8"
                   style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
                 >
                   <div className="space-y-5 text-stone-200 leading-relaxed text-base md:text-lg">
-                    <p>
-                      Le mois de juin nous fait entrer dans l'été qui, en France, est l'été des
-                      festivals. Ainsi Jazz Magazine dans son édition de juin donne le programme
-                      des festivals européens de l'été et nous y figurons en bonne place !
-                    </p>
-                    <p>
-                      Après un printemps difficile car nous n'avons pas échappé aux aléas
-                      budgétaires, de plus en plus fréquents dans le domaine de la culture,
-                      Jazz en Tech se déroulera bien comme nous l'avions prévu à l'automne
-                      dernier : deux concerts en juillet dans le magnifique cloître de
-                      Saint-Génis-des-Fontaines, et quatre concerts en août sur cette belle
-                      place de la République de Céret ornée de magnifiques platanes à l'ombre
-                      desquels Soutine, Picasso, Juan Gris, Masson et bien d'autres, ont
-                      savouré, en leur temps, muscat et anisette.
-                    </p>
-                    <p>
-                      Car c'est bien un concert de plus qu'en 2025 que nous proposons cette
-                      année afin que, vous qui avez été nombreux l'été dernier, le soient plus
-                      encore cette année.
-                    </p>
-                    <p>
-                      Le programme est présenté ci-dessous, je n'insiste pas sinon pour dire
-                      que cette année est le temps des hommages à des géants du jazz que l'on
-                      ne peut ignorer. Mais cette démarche n'exclut pas, bien au contraire,
-                      de repenser certains aspects de l'œuvre de ces immenses musiciens qui
-                      ont pour noms Miles Davis, John Coltrane (nés en 1926) et Sonny Rollins
-                      (disparu cette année).
-                    </p>
-
-                    <div className="pt-3 border-t" style={{ borderColor: 'rgba(212, 175, 55, 0.2)' }}>
-                      <h3
-                        className="text-lg md:text-xl font-bold text-white mt-5 mb-3"
-                        style={{ fontFamily: 'var(--font-playfair)' }}
-                      >
-                        Francis Picabia a-t-il aimé le jazz ?
-                      </h3>
-                      <p>
-                        Puisqu'il fut un artiste qui ne cessa d'inventer, de bouleverser
-                        « les codes » (comme le jazz sait toujours le faire à sa manière) et
-                        que ce grand peintre sera du 27 juin jusqu'à la fin de l'automne la
-                        « star » du Musée d'Art Moderne de Céret, un trio de musiciens livrera
-                        une « performance », au cœur même de l'exposition, le 5 août prochain
-                        à 11h, pour ouvrir cette nouvelle édition de Jazz en Tech à Céret.
-                      </p>
-                    </div>
+                    {LETTRE.map((paragraphe) => (
+                      <p key={paragraphe}>{paragraphe}</p>
+                    ))}
                   </div>
                 </div>
 
-                {/* Appel au soutien */}
+                {/* Signature */}
                 <div
-                  className="rounded-2xl p-6 md:p-8 text-white"
-                  style={{ backgroundColor: 'rgba(114, 47, 55, 0.5)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
+                  className="rounded-2xl p-6 md:p-8"
+                  style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
                 >
-                  <h2 className="text-xl md:text-2xl font-bold mb-6 flex items-center gap-3">
-                    <Heart className="w-5 h-5 flex-shrink-0" />
-                    Votre soutien est essentiel
-                  </h2>
-                  <div className="space-y-5 leading-relaxed text-base md:text-lg text-warm-cream">
-                    <p className="text-white font-semibold text-lg md:text-xl">
-                      Cher public, ce programme qui présente de nouvelles ambitions en
-                      regard de l'an dernier, ne pourra être concrétisé sans votre
-                      concours.
-                    </p>
-                    <p>
-                      A cette fin, nous mettons en œuvre une forme de financement participatif via
-                      notre site web. La raison en est que notre premier et très important mécène
-                      depuis des années n'est plus en mesure de nous soutenir.
-                    </p>
-                    <p>
-                      Si vous nous l'accordez, votre soutien financier, fera l'objet d'une
-                      défiscalisation car le festival est juridiquement porté par une association loi
-                      1901 reconnue d'intérêt général. Vous trouverez en cliquant sur le bouton
-                      ci-dessous les explications sur la manière de procéder.
-                    </p>
-                  </div>
-                  <div className="mt-8">
-                    <Link
-                      href="/soutenir"
-                      className="inline-flex items-center gap-2 font-bold px-6 py-3 rounded-xl hover:bg-yellow-400 transition-colors text-base"
-                      style={{ backgroundColor: '#d4af37', color: '#1a1a1a' }}
-                    >
-                      <Heart className="w-5 h-5" />
-                      Soutenir Jazz en Tech 2026
-                    </Link>
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-jazz-red rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                      AB
+                    </div>
+                    <div>
+                      <p className="font-bold text-white">Alain Brunet</p>
+                      <p className="text-sm" style={{ color: '#d4af37' }}>Président de Jazz en Tech</p>
+                    </div>
                   </div>
                 </div>
 
@@ -205,35 +158,11 @@ export default function MotDuPresident() {
                     <li className="flex items-start gap-3">
                       <span className="text-jazz-gold mt-1 flex-shrink-0">◆</span>
                       <p>
-                        Parce qu'enfin, cette année, nous souhaitons vous offrir un festival grandiose,
-                        inédit, pour fêter avec vous le centième anniversaire de la naissance de deux
-                        géants du jazz, Miles Davis et John Coltrane.
-                      </p>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-jazz-gold mt-1 flex-shrink-0">◆</span>
-                      <p>
                         Toute l'équipe de Jazz en Tech vous remercie très sincèrement par avance
                         de votre précieux soutien.
                       </p>
                     </li>
                   </ul>
-                </div>
-
-                {/* Signature */}
-                <div
-                  className="rounded-2xl p-6 md:p-8"
-                  style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-jazz-red rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
-                      AB
-                    </div>
-                    <div>
-                      <p className="font-bold text-white">Alain Brunet</p>
-                      <p className="text-sm" style={{ color: '#d4af37' }}>Président de Jazz en Tech</p>
-                    </div>
-                  </div>
                 </div>
 
               </div>
@@ -249,36 +178,17 @@ export default function MotDuPresident() {
                   >
                     <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
                       <Calendar className="w-4 h-4 text-jazz-gold" />
-                      Programme 2026
+                      Dates 2027
                     </h3>
-                    <div className="space-y-3 text-sm max-h-80 overflow-y-auto pr-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-amber-700/50 [&::-webkit-scrollbar-thumb]:rounded-full">
-                      {[
-                        { date: 'Dim. 26 juil.', titre: 'Cecil L. Recchia Quintet', desc: 'Saint-Génis · sings Django Reinhardt' },
-                        { date: 'Lun. 27 juil.', titre: 'Knobil Trio', desc: 'Saint-Génis · Chanson et Jazz pailleté' },
-                        { date: 'Mer. 5 août', titre: 'Erik Truffaz & Antonio Lizana', desc: 'Hommage Miles Davis — New Sketches of Spain' },
-                        { date: 'Jeu. 6 août', titre: 'Dal Sasso Big Band', desc: 'Hommage John Coltrane — Africa Brass Revisited' },
-                        { date: 'Ven. 7 août', titre: 'Ladyva & Barcelona Big Blues Band', desc: 'Boogie-Woogie & grands standards' },
-                        { date: 'Sam. 8 août', titre: 'Akpé Motion featuring Karla Harris', desc: 'Hommage Miles Davis — « Électric Miles »' },
-                      ].map((c, i) => (
-                        <div key={i} className="rounded-lg p-3" style={{ backgroundColor: 'rgba(212,175,55,0.07)' }}>
-                          <p className="font-bold text-jazz-gold text-xs">{c.date} — 21h</p>
-                          <p className="text-white font-semibold text-xs mt-0.5">{c.titre}</p>
-                          <p className="text-stone-400 text-xs mt-0.5">{c.desc}</p>
+                    <div className="space-y-3 text-sm">
+                      {EDITION.lieux.map((l) => (
+                        <div key={l.ville} className="rounded-lg p-3" style={{ backgroundColor: 'rgba(212,175,55,0.07)' }}>
+                          <p className="font-bold text-jazz-gold text-xs">{l.dates}</p>
+                          <p className="text-white font-semibold text-xs mt-0.5">{l.ville}</p>
+                          <p className="text-stone-400 text-xs mt-0.5">{l.lieu}</p>
                         </div>
                       ))}
                     </div>
-                  </div>
-
-                  {/* Lieu */}
-                  <div
-                    className="rounded-2xl p-4 md:p-6"
-                    style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
-                  >
-                    <h3 className="text-base font-bold text-white mb-3 flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-jazz-gold" />
-                      Lieu
-                    </h3>
-                    <p className="text-sm" style={{ color: '#f7f3e9' }}>Céret, Pyrénées-Orientales</p>
                   </div>
 
                   {/* Déduction fiscale */}
@@ -317,8 +227,8 @@ export default function MotDuPresident() {
                     className="rounded-2xl p-4 md:p-6"
                     style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
                   >
-                    <h4 className="font-bold text-white mb-3 text-sm">Réserver vos places</h4>
-                    <p className="text-stone-400 text-xs mb-4">Concerts 5, 6, 7 et 8 août 2026 à Céret</p>
+                    <h4 className="font-bold text-white mb-3 text-sm">Billetterie</h4>
+                    <p className="text-stone-400 text-xs mb-4">Ouverture prochaine</p>
                     <Link
                       href="/billetterie"
                       className="block text-center border font-semibold px-4 py-2 rounded-lg hover:bg-white hover:text-jazz-noir transition-colors text-sm"

@@ -49,7 +49,7 @@ function emailTemplate(content: string) {
 <table width="600" style="max-width:600px;">
 <tr><td style="background:linear-gradient(135deg,#722f37,#b87333,#d4af37);padding:32px 24px;text-align:center;border-radius:12px 12px 0 0;">
 <img src="https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_120/jazz_en_tech_logo_smkogd.png" width="60" height="60" alt="Jazz en Tech" style="display:block;margin:0 auto 12px;" />
-<h1 style="color:#fff;margin:0;font-size:22px;font-family:Georgia,serif;">Jazz en Tech 2026</h1>
+<h1 style="color:#fff;margin:0;font-size:22px;font-family:Georgia,serif;">Jazz en Tech</h1>
 </td></tr>
 <tr><td style="background:#fff;padding:32px 28px;border:1px solid #e5e2dc;border-top:none;border-radius:0 0 12px 12px;font-size:15px;line-height:1.7;color:#333;">
 ${content}
@@ -244,11 +244,11 @@ export async function POST(req: NextRequest) {
         const coutReel = Math.round(amountEur * 0.34)
         await sendEmail(
           donorEmail,
-          'Merci pour votre don ! - Jazz en Tech 2026',
+          'Merci pour votre don ! - Jazz en Tech',
           emailTemplate(`
             <p>Cher(e) ${donorName},</p>
             <p>Un immense <strong>merci</strong> pour votre don de <strong>${amountEur} EUR</strong> au profit du festival Jazz en Tech !</p>
-            <p>Votre generosite est precieuse. Grace a vous, la 11eme edition du festival pourra voir le jour a Ceret et Saint-Genis-des-Fontaines cet ete.</p>
+            <p>Votre generosite est precieuse. Grace a vous, la 12eme edition du festival pourra voir le jour a Ceret et Saint-Genis-des-Fontaines a l'ete 2027.</p>
             <table style="margin:20px 0;background:#fafaf8;border:1px solid #e5e2dc;border-radius:8px;width:100%;"><tr>
             <td style="padding:16px 20px;text-align:center;"><span style="font-size:11px;color:#999;text-transform:uppercase;">Votre don</span><br/><strong style="font-size:22px;color:#722f37;">${amountEur} EUR</strong></td>
             <td style="padding:16px 20px;text-align:center;"><span style="font-size:11px;color:#999;text-transform:uppercase;">Deduction fiscale (66%)</span><br/><strong style="font-size:22px;color:#16a34a;">${deduction} EUR</strong></td>

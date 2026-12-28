@@ -20,7 +20,7 @@ export default function DonorWall() {
       <div className="flex items-center gap-2 mb-4">
         <Heart className="w-4 h-4" style={{ color: '#d4af37' }} fill="#d4af37" />
         <h4 className="text-sm font-bold" style={{ color: '#d4af37' }}>
-          Ils soutiennent Jazz en Tech 2026
+          Ils soutiennent Jazz en Tech
         </h4>
       </div>
       <div className="flex flex-wrap gap-2 mb-4">
@@ -45,7 +45,6 @@ export default function DonorWall() {
       </div>
       <p className="text-xs leading-relaxed" style={{ color: 'rgba(247, 243, 233, 0.6)' }}>
         Un immense merci à chacun de nos donateurs pour leur précieux soutien.
-        Grâce à votre générosité, la 11ème édition du festival pourra voir le jour !
       </p>
     </div>
   )

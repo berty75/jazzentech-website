@@ -226,8 +226,8 @@ export default function MessageriePage() {
     return `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;">
       <div style="background:linear-gradient(135deg,#722f37,#b87333,#d4af37);padding:32px 24px;text-align:center;border-radius:12px 12px 0 0;">
         <img src="https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_120/jazz_en_tech_logo_smkogd.png" width="60" height="60" alt="Jazz en Tech" style="display:block;margin:0 auto 12px;" />
-        <h1 style="color:#fff;margin:0;font-size:24px;font-weight:700;font-family:Georgia,serif;">Jazz en Tech 2026</h1>
-        <p style="color:rgba(255,255,255,0.85);margin:8px 0 0;font-size:14px;">11eme edition - Ceret & Saint-Genis-des-Fontaines</p>
+        <h1 style="color:#fff;margin:0;font-size:24px;font-weight:700;font-family:Georgia,serif;">Jazz en Tech 2027</h1>
+        <p style="color:rgba(255,255,255,0.85);margin:8px 0 0;font-size:14px;">12eme edition - Ceret & Saint-Genis-des-Fontaines</p>
       </div>
       <div style="padding:32px 28px;background:#fff;border:1px solid #e5e2dc;border-top:none;border-radius:0 0 12px 12px;font-size:15px;line-height:1.7;color:#333;">${content}</div>
       <p style="text-align:center;color:#999;font-size:12px;margin-top:16px;">Association Jazz en Tech - Ceret (66)<br/>

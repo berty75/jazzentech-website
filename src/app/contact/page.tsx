@@ -131,7 +131,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen">
-      <title>Contact - Jazz en Tech 2025</title>
+      <title>Contact - Jazz en Tech 2027</title>
       
       {/* Hero Section */}
       <section className="text-white pt-36 pb-8 sm:pt-40 sm:pb-12 md:pt-44 md:pb-16 lg:pt-48">

@@ -1,11 +1,11 @@
 import React from 'react'
-import { Download, Newspaper, Quote, Calendar, Users, Award, ExternalLink, Image as ImageIcon, Phone, Mail } from 'lucide-react'
+import { ChevronDown, Newspaper, Quote, Calendar, Users, Award, ExternalLink, Image as ImageIcon, Phone, Mail } from 'lucide-react'
 import { Metadata } from 'next'
 import Image from 'next/image'
 
 export const metadata: Metadata = {
-  title: 'Dossier de Presse - Jazz en Tech 2025',
-  description: 'Dossier de presse officiel du festival Jazz en Tech 2025. Informations pour les médias et journalistes.'
+  title: 'Presse - Jazz en Tech',
+  description: 'Espace presse du festival Jazz en Tech. Informations pour les médias et journalistes.'
 }
 
 export default function DossierPresse() {
@@ -315,28 +315,16 @@ const coupuresPresse = [
 
   return (
     <div className="min-h-screen">
-        <title>Dossier de Presse - Jazz en Tech 2025</title>
+        <title>Presse - Jazz en Tech</title>
       {/* Hero Section */}
       <section className="text-white pt-36 pb-8 sm:pt-40 sm:pb-12 md:pt-44 md:pb-16">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-white">
-            Dossier de Presse
+            Espace presse
           </h1>
           <p className="text-base sm:text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-6" style={{ color: '#f7f3e9' }}>
-            Découvrez la couverture médiatique de Jazz en Tech - 10ème édition
+            Le dossier de presse 2027 sera bientôt disponible.
           </p>
-          
-          {/* Bouton téléchargement PDF principal */}
-          <a 
-            href="https://res.cloudinary.com/dpgfensnv/image/upload/DP_2026.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-6 md:px-8 py-3 md:py-4 rounded-lg font-bold transition-all duration-300 transform hover:scale-105 shadow-xl text-sm md:text-base"
-            style={{ backgroundColor: '#d4af37', color: '#f7f3e9' }}
-          >
-            <Download className="w-5 h-5 mr-2" />
-            Télécharger le dossier complet (PDF)
-          </a>
           
           <div className="flex items-center justify-center mt-6">
             <div className="flex items-center space-x-2 bg-opacity-10 rounded-full px-4 py-2">
@@ -419,12 +407,63 @@ const coupuresPresse = [
           </section>
           )}
   
-          {/* Revue de presse — une section distincte par édition (année) */}
-          <section className="mb-8 md:mb-12">
-            <div className="flex items-center mb-6">
-              <ImageIcon className="w-6 h-6 mr-3" style={{ color: '#f7f3e9' }} />
-              <h2 className="text-xl md:text-2xl font-bold" style={{ color: '#f7f3e9' }}>Revue de presse</h2>
+          {/* Contact presse */}
+          <section 
+            className="p-6 md:p-8 rounded-xl"
+            style={{ backgroundColor: 'rgba(26, 26, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
+          >
+            <h3 className="text-lg md:text-xl font-bold mb-6 text-center" style={{ color: '#f7f3e9' }}>
+              Contact Relations Presse
+            </h3>
+            
+            <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+              <div className="text-center">
+                <div 
+                  className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3"
+                  style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)' }}
+                >
+                  <Users className="w-6 h-6" style={{ color: '#f7f3e9' }} />
+                </div>
+                <p className="font-semibold text-sm md:text-base mb-1" style={{ color: '#f7f3e9' }}>Alain Brunet</p>
+                <p className="text-xs md:text-sm text-stone-300 mb-3">Président de Jazz en Tech</p>
+                <a 
+                  href="mailto:contactjazzentech@gmail.com" 
+                  className="inline-flex items-center text-xs md:text-sm hover:underline"
+                  style={{ color: '#f7f3e9' }}
+                >
+                  <Mail className="w-4 h-4 mr-1" />
+                  contactjazzentech@gmail.com
+                </a>
+              </div>
+              
+              <div className="text-center">
+                <div 
+                  className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3"
+                  style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)' }}
+                >
+                  <Phone className="w-6 h-6" style={{ color: '#f7f3e9' }} />
+                </div>
+                <p className="font-semibold text-sm md:text-base mb-1" style={{ color: '#f7f3e9' }}>Téléphone</p>
+                <p className="text-xs md:text-sm text-stone-300 mb-3">Contact direct</p>
+                <a 
+                  href="tel:0608758767"
+                  className="text-sm md:text-base font-medium"
+                  style={{ color: '#f7f3e9' }}
+                >
+                  06 08 75 87 67
+                </a>
+              </div>
             </div>
+          </section>
+
+          {/* Archives de la revue de presse — repliées à l'ouverture de la page */}
+          <details className="group mt-8 md:mt-12">
+            <summary className="flex items-center justify-center gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-sm md:text-base font-medium hover:opacity-80" style={{ color: '#d4af37' }}>
+              <ImageIcon className="w-5 h-5" aria-hidden="true" />
+              Voir la revue de presse des éditions précédentes
+              <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="mt-8">
 
             {anneesPresse.map((annee) => (
               <div key={annee} className="mb-10 md:mb-14">
@@ -489,69 +528,8 @@ const coupuresPresse = [
                 </div>
               </div>
             ))}
-          </section>
-  
-          {/* Contact presse */}
-          <section 
-            className="p-6 md:p-8 rounded-xl"
-            style={{ backgroundColor: 'rgba(26, 26, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
-          >
-            <h3 className="text-lg md:text-xl font-bold mb-6 text-center" style={{ color: '#f7f3e9' }}>
-              Contact Relations Presse
-            </h3>
-            
-            <div className="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-              <div className="text-center">
-                <div 
-                  className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3"
-                  style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)' }}
-                >
-                  <Users className="w-6 h-6" style={{ color: '#f7f3e9' }} />
-                </div>
-                <p className="font-semibold text-sm md:text-base mb-1" style={{ color: '#f7f3e9' }}>Alain Brunet</p>
-                <p className="text-xs md:text-sm text-stone-300 mb-3">Président de Jazz en Tech</p>
-                <a 
-                  href="mailto:contactjazzentech@gmail.com" 
-                  className="inline-flex items-center text-xs md:text-sm hover:underline"
-                  style={{ color: '#f7f3e9' }}
-                >
-                  <Mail className="w-4 h-4 mr-1" />
-                  contactjazzentech@gmail.com
-                </a>
-              </div>
-              
-              <div className="text-center">
-                <div 
-                  className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3"
-                  style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)' }}
-                >
-                  <Phone className="w-6 h-6" style={{ color: '#f7f3e9' }} />
-                </div>
-                <p className="font-semibold text-sm md:text-base mb-1" style={{ color: '#f7f3e9' }}>Téléphone</p>
-                <p className="text-xs md:text-sm text-stone-300 mb-3">Contact direct</p>
-                <a 
-                  href="tel:0608758767"
-                  className="text-sm md:text-base font-medium"
-                  style={{ color: '#f7f3e9' }}
-                >
-                  06 08 75 87 67
-                </a>
-              </div>
             </div>
-            
-            <div className="text-center mt-6">
-              <a 
-                href="https://res.cloudinary.com/dpgfensnv/image/upload/DP_2026.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center px-4 md:px-6 py-2 md:py-3 rounded-lg font-semibold transition-all duration-300 hover:opacity-90 text-sm md:text-base"
-                style={{ backgroundColor: '#d4af37', color: '#f7f3e9' }}
-              >
-                <Download className="w-4 h-4 mr-2" />
-                Dossier complet (PDF)
-              </a>
-            </div>
-          </section>
+          </details>
         </div>
       </div>
     </div>

@@ -1,6 +1,7 @@
 // PATH: src/app/plan-site/page.tsx
 import React from 'react'
 import Link from 'next/link'
+import { EDITION } from '@/lib/edition'
 import { 
   Home, 
   User, 
@@ -153,47 +154,24 @@ export default function PlanSite() {
               </ul>
             </div>
 
-            {/* Programmation 2026 */}
+            {/* Programme 2027 */}
             <div 
               className="p-4 md:p-6 rounded-2xl transition-shadow"
               style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
             >
               <div className="flex items-center mb-4 md:mb-6">
                 <Star className="w-6 h-6 mr-3" style={{ color: "#f7f3e9" }} />
-                <h2 className="text-lg md:text-2xl font-semibold" style={{ color: '#f7f3e9' }}>Programmation 2026</h2>
+                <h2 className="text-lg md:text-2xl font-semibold" style={{ color: '#f7f3e9' }}>Programme 2027</h2>
               </div>
               
               <ul className="space-y-3 md:space-y-4 max-h-80 overflow-y-auto pr-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-amber-700/50 [&::-webkit-scrollbar-thumb]:rounded-full">
-                <li className="rounded-lg p-3" style={{ backgroundColor: 'rgba(184,115,51,0.08)' }}>
-                  <p className="text-xs font-bold uppercase" style={{ color: '#b87333' }}>Dim. 26 juillet — Saint-Génis</p>
-                  <p className="text-sm font-semibold text-white mt-1">Cecil L. Recchia</p>
-                  <p className="text-xs text-stone-400 mt-0.5">sings Django Reinhardt</p>
-                </li>
-                <li className="rounded-lg p-3" style={{ backgroundColor: 'rgba(184,115,51,0.08)' }}>
-                  <p className="text-xs font-bold uppercase" style={{ color: '#b87333' }}>Lun. 27 juillet — Saint-Génis</p>
-                  <p className="text-sm font-semibold text-white mt-1">Knobil Trio</p>
-                  <p className="text-xs text-stone-400 mt-0.5">Chanson et Jazz pailleté</p>
-                </li>
-                <li className="rounded-lg p-3" style={{ backgroundColor: 'rgba(212,175,55,0.07)' }}>
-                  <p className="text-xs font-bold uppercase" style={{ color: '#d4af37' }}>Mer. 5 août — 21h</p>
-                  <p className="text-sm font-semibold text-white mt-1">Erik Truffaz &amp; Antonio Lizana</p>
-                  <p className="text-xs text-stone-400 mt-0.5">Hommage Miles Davis — New Sketches of Spain</p>
-                </li>
-                <li className="rounded-lg p-3" style={{ backgroundColor: 'rgba(212,175,55,0.07)' }}>
-                  <p className="text-xs font-bold uppercase" style={{ color: '#d4af37' }}>Jeu. 6 août — 21h</p>
-                  <p className="text-sm font-semibold text-white mt-1">Dal Sasso Big Band</p>
-                  <p className="text-xs text-stone-400 mt-0.5">Hommage John Coltrane — Africa Brass Revisited</p>
-                </li>
-                <li className="rounded-lg p-3" style={{ backgroundColor: 'rgba(212,175,55,0.07)' }}>
-                  <p className="text-xs font-bold uppercase" style={{ color: '#d4af37' }}>Ven. 7 août — 21h</p>
-                  <p className="text-sm font-semibold text-white mt-1">Ladyva &amp; Barcelona Big Band Blues</p>
-                  <p className="text-xs text-stone-400 mt-0.5">Boogie-Woogie &amp; grands standards du jazz</p>
-                </li>
-                <li className="rounded-lg p-3" style={{ backgroundColor: 'rgba(212,175,55,0.07)' }}>
-                  <p className="text-xs font-bold uppercase" style={{ color: '#d4af37' }}>Sam. 8 août — 21h</p>
-                  <p className="text-sm font-semibold text-white mt-1">Akpé Motion</p>
-                  <p className="text-xs text-stone-400 mt-0.5">Hommage Miles Davis — « Électric Miles »</p>
-                </li>
+                {EDITION.lieux.map((l) => (
+                  <li key={l.ville} className="rounded-lg p-3" style={{ backgroundColor: 'rgba(212,175,55,0.07)' }}>
+                    <p className="text-xs font-bold uppercase" style={{ color: '#d4af37' }}>{l.dates}</p>
+                    <p className="text-sm font-semibold text-white mt-1">{l.ville}</p>
+                    <p className="text-xs text-stone-400 mt-0.5">{l.lieu}</p>
+                  </li>
+                ))}
               </ul>
               
               <div className="mt-4 pt-4 border-t border-opacity-20">
@@ -203,7 +181,7 @@ export default function PlanSite() {
                   style={{ color: '#d4af37' }}
                 >
                   <Music className="w-4 h-4 mr-2" />
-                  Voir la programmation complète →
+                  Voir le programme →
                 </Link>
               </div>
             </div>
@@ -282,9 +260,8 @@ export default function PlanSite() {
                   }}
                 >
                   <h3 className="font-semibold text-sm md:text-base mb-2" style={{ color: '#f7f3e9' }}>Concerts Payants</h3>
-                  <p className="text-xs md:text-sm text-stone-300">5, 6, 7 & 8 août 2026 — Céret</p>
-                  <p className="text-xs text-stone-400">Via Billetweb - Billetterie principale</p>
-                  <p className="text-xs text-stone-400 mt-1">🎤 4 soirées exceptionnelles</p>
+                  <p className="text-xs md:text-sm text-stone-300">Saint-Génis-des-Fontaines et Céret</p>
+                  <p className="text-xs text-stone-400">Ouverture prochaine de la billetterie</p>
                 </div>
                 
                 <div 
@@ -297,7 +274,7 @@ export default function PlanSite() {
                   <h3 className="font-semibold text-sm md:text-base mb-2" style={{ color: '#b87333' }}>
                     <Link href="/concerts-gratuits" className="hover:underline">Concerts Gratuits dans les rues de Céret</Link>
                   </h3>
-                  <p className="text-xs md:text-sm text-stone-300">Du 4 au 8 août — boulevard Joffre (17h) &amp; place Picasso (18h)</p>
+                  <p className="text-xs md:text-sm text-stone-300">Du 3 au 7 août 2027 — lieux à venir</p>
                   <p className="text-xs text-amber-400 font-bold">🎉 ACCÈS LIBRE</p>
                 </div>
               </div>
@@ -330,8 +307,8 @@ export default function PlanSite() {
                   }}
                 >
                   <h3 className="font-semibold text-sm md:text-base mb-2" style={{ color: '#f7f3e9' }}>Céret</h3>
-                  <p className="text-xs md:text-sm text-stone-300 mb-1">5, 6, 7 & 8 août 2026</p>
-                  <p className="text-xs text-stone-400">Concerts payants • 4 soirées</p>
+                  <p className="text-xs md:text-sm text-stone-300 mb-1">3, 4, 5, 6 et 7 août 2027</p>
+                  <p className="text-xs text-stone-400">Place de la République et arènes</p>
                   <div className="flex items-center text-xs text-stone-400 mt-2">
                     <MapPin className="w-3 h-3 mr-1" />
                     <span>Pyrénées-Orientales (66) — Capitale de l'art moderne</span>
@@ -346,8 +323,8 @@ export default function PlanSite() {
                   }}
                 >
                   <h3 className="font-semibold text-sm md:text-base mb-2" style={{ color: '#f7f3e9' }}>Saint-Génis-des-Fontaines</h3>
-                  <p className="text-xs md:text-sm text-stone-300 mb-1">Cloître historique • 26 & 27 juillet 2026</p>
-                  <p className="text-xs text-stone-400">Cecil L. Recchia • Knobil Trio</p>
+                  <p className="text-xs md:text-sm text-stone-300 mb-1">24, 25 et 26 juillet 2027</p>
+                  <p className="text-xs text-stone-400">Cloître</p>
                   <div className="flex items-center text-xs text-stone-400 mt-2">
                     <MapPin className="w-3 h-3 mr-1" />
                     <span>Pyrénées-Orientales (66)</span>
@@ -424,60 +401,12 @@ export default function PlanSite() {
               </div>
               
               <div className="space-y-3 md:space-y-4 max-h-80 overflow-y-auto pr-2 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-amber-700/50 [&::-webkit-scrollbar-thumb]:rounded-full">
-                <div className="p-3 md:p-4 rounded-lg border-l-4" style={{ backgroundColor: 'rgba(26, 26, 26, 0.4)', borderColor: '#b87333' }}>
-                  <p className="font-semibold text-sm md:text-base" style={{ color: '#f7f3e9' }}>Dimanche 26 juillet 2026 — 21h</p>
-                  <p className="text-xs md:text-sm text-stone-300">Cecil L. Recchia — Saint-Génis</p>
-                  <p className="text-xs text-stone-400">sings Django Reinhardt</p>
-                </div>
-                <div className="p-3 md:p-4 rounded-lg border-l-4" style={{ backgroundColor: 'rgba(26, 26, 26, 0.4)', borderColor: '#b87333' }}>
-                  <p className="font-semibold text-sm md:text-base" style={{ color: '#f7f3e9' }}>Lundi 27 juillet 2026 — 21h</p>
-                  <p className="text-xs md:text-sm text-stone-300">Knobil Trio — Saint-Génis</p>
-                  <p className="text-xs text-stone-400">Chanson et Jazz pailleté</p>
-                </div>
-                <div 
-                  className="p-3 md:p-4 rounded-lg border-l-4"
-                  style={{ 
-                    backgroundColor: 'rgba(26, 26, 26, 0.4)',
-                    borderColor: '#d4af37'
-                  }}
-                >
-                  <p className="font-semibold text-sm md:text-base" style={{ color: '#f7f3e9' }}>Mercredi 5 août 2026 — 21h</p>
-                  <p className="text-xs md:text-sm text-stone-300">Erik Truffaz &amp; Antonio Lizana</p>
-                  <p className="text-xs text-stone-400">Hommage Miles Davis — New Sketches of Spain</p>
-                </div>
-                
-                <div 
-                  className="p-3 md:p-4 rounded-lg border-l-4"
-                  style={{ 
-                    backgroundColor: 'rgba(26, 26, 26, 0.4)',
-                    borderColor: '#d4af37'
-                  }}
-                >
-                  <p className="font-semibold text-sm md:text-base" style={{ color: '#f7f3e9' }}>Jeudi 6 août 2026 — 21h</p>
-                  <p className="text-xs md:text-sm text-stone-300">Dal Sasso Big Band</p>
-                  <p className="text-xs text-stone-400">Hommage John Coltrane — Africa Brass Revisited</p>
-                </div>
-                
-                <div 
-                  className="p-3 md:p-4 rounded-lg border-l-4"
-                  style={{ 
-                    backgroundColor: 'rgba(26, 26, 26, 0.4)',
-                    borderColor: '#d4af37'
-                  }}
-                >
-                  <p className="font-semibold text-sm md:text-base" style={{ color: '#f7f3e9' }}>Vendredi 7 août 2026 — 21h</p>
-                  <p className="text-xs md:text-sm text-stone-300">Ladyva & Barcelona Big Band Blues</p>
-                  <p className="text-xs text-stone-400">Boogie-Woogie & grands standards</p>
-                </div>
-
-                <div 
-                  className="p-3 md:p-4 rounded-lg border-l-4"
-                  style={{ backgroundColor: 'rgba(26, 26, 26, 0.4)', borderColor: '#d4af37' }}
-                >
-                  <p className="font-semibold text-sm md:text-base" style={{ color: '#f7f3e9' }}>Samedi 8 août 2026 — 21h</p>
-                  <p className="text-xs md:text-sm text-stone-300">Akpé Motion</p>
-                  <p className="text-xs text-stone-400">Hommage Miles Davis — « Électric Miles »</p>
-                </div>
+                {EDITION.lieux.map((l) => (
+                  <div key={l.ville} className="p-3 md:p-4 rounded-lg border-l-4" style={{ backgroundColor: 'rgba(26, 26, 26, 0.4)', borderColor: '#d4af37' }}>
+                    <p className="font-semibold text-sm md:text-base" style={{ color: '#f7f3e9' }}>{l.dates}</p>
+                    <p className="text-xs md:text-sm text-stone-300">{l.ville}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -527,7 +456,7 @@ export default function PlanSite() {
                     className="w-3 h-3 rounded-full mr-2"
                     style={{ backgroundColor: '#d4af37' }}
                   ></div>
-                  <span className="text-xs md:text-sm" style={{ color: '#f7f3e9' }}>11ème édition en 2026</span>
+                  <span className="text-xs md:text-sm" style={{ color: '#f7f3e9' }}>12ème édition en 2027</span>
                 </div>
                 
                 <div className="flex items-center">
@@ -535,7 +464,7 @@ export default function PlanSite() {
                     className="w-3 h-3 rounded-full mr-2"
                     style={{ backgroundColor: '#d4af37' }}
                   ></div>
-                  <span className="text-xs md:text-sm" style={{ color: '#f7f3e9' }}>Hommage Miles Davis &amp; Coltrane</span>
+                  <span className="text-xs md:text-sm" style={{ color: '#f7f3e9' }}>8 soirées de concerts</span>
                 </div>
                 
                 <div className="flex items-center">
@@ -551,7 +480,7 @@ export default function PlanSite() {
                     className="w-3 h-3 rounded-full mr-2"
                     style={{ backgroundColor: '#d4af37' }}
                   ></div>
-                  <span className="text-xs md:text-sm" style={{ color: '#f7f3e9' }}>2 podiums gratuits</span>
+                  <span className="text-xs md:text-sm" style={{ color: '#f7f3e9' }}>Concerts gratuits à Céret</span>
                 </div>
               </div>
             </div>

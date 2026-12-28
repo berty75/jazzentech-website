@@ -1,4 +1,5 @@
 // PATH: src/components/OrganizationSchema.tsx
+import { EDITION } from '@/lib/edition'
 
 // Données structurées de l'organisation et du festival (schema.org).
 // Complète le MusicEvent des fiches artistes : celles-ci décrivent CHAQUE concert,
@@ -18,7 +19,7 @@ export default function OrganizationSchema() {
     url: 'https://jazzentech.com',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_1200/jazz_en_tech_ceret.jpg',
+      url: 'https://jazzentech.com/apple-touch-icon.png',
     },
     email: 'contactjazzentech@gmail.com',
     foundingDate: '2018-01-23',
@@ -45,82 +46,37 @@ export default function OrganizationSchema() {
     ],
   }
 
-  // Le festival 2026 : entité qui chapeaute tous les concerts individuels
+  // Le festival en cours. Artistes et billets seront ajoutés avec le programme.
+  const lieu = (name: string, addressLocality: string, postalCode: string) => ({
+    '@type': 'Place',
+    name,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality,
+      postalCode,
+      addressRegion: 'Pyrénées-Orientales',
+      addressCountry: 'FR',
+    },
+  })
   const festival = {
     '@context': 'https://schema.org',
     '@type': 'Festival',
-    '@id': 'https://jazzentech.com/#festival2026',
-    name: 'Jazz en Tech 2026 — 11e édition',
+    '@id': `https://jazzentech.com/#festival${EDITION.annee}`,
+    name: `Jazz en Tech ${EDITION.annee} — ${EDITION.numero}`,
     description:
-      "11e édition du festival Jazz en Tech, en hommage au centenaire de Miles Davis " +
-      "et John Coltrane. Du 4 au 8 août 2026 à Céret, avec des concerts en juillet " +
-      "à Saint-Génis-des-Fontaines.",
-    startDate: '2026-07-26T19:30:00+02:00',
-    endDate: '2026-08-08T23:30:00+02:00',
+      '12ème édition du festival Jazz en Tech : Saint-Génis-des-Fontaines les 24, 25 et 26 juillet, ' +
+      'Céret les 3, 4, 5, 6 et 7 août 2027.',
+    startDate: EDITION.debut,
+    endDate: EDITION.fin,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    image: 'https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_1200/jazz_en_tech_ceret.jpg',
+    image: EDITION.affichePartage,
     url: 'https://jazzentech.com/programmation',
-    location: {
-      '@type': 'Place',
-      name: 'Place de la République',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Place de la République',
-        addressLocality: 'Céret',
-        postalCode: '66400',
-        addressRegion: 'Pyrénées-Orientales',
-        addressCountry: 'FR',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: 42.4859,
-        longitude: 2.7486,
-      },
-    },
-    organizer: { '@id': 'https://jazzentech.com/#organization' },
-    // Têtes d'affiche : permet d'apparaître sur les recherches d'artistes
-    // (« Erik Truffaz concert 2026 »), pas seulement « festival jazz Céret ».
-    performer: [
-      {
-        '@type': 'MusicGroup',
-        name: 'Erik Truffaz & Antonio Lizana',
-        url: 'https://jazzentech.com/artistes/erik-truffaz',
-      },
-      {
-        '@type': 'MusicGroup',
-        name: 'Dal Sasso Big Band',
-        url: 'https://jazzentech.com/artistes/dal-sasso',
-      },
-      {
-        '@type': 'MusicGroup',
-        name: 'Ladyva & Barcelona Big Blues Band',
-        url: 'https://jazzentech.com/artistes/ladyva',
-      },
-      {
-        '@type': 'MusicGroup',
-        name: 'Akpé Motion featuring Karla Harris',
-        url: 'https://jazzentech.com/artistes/akpe-motion',
-      },
-      {
-        '@type': 'MusicGroup',
-        name: 'Cecil L. Recchia Quintet',
-        url: 'https://jazzentech.com/artistes/cecile-recchia',
-      },
-      {
-        '@type': 'MusicGroup',
-        name: 'Harmonie de Céret',
-        url: 'https://jazzentech.com/artistes/harmonie-ceret',
-      },
+    location: [
+      lieu('Cloître de Saint-Génis-des-Fontaines', 'Saint-Génis-des-Fontaines', '66740'),
+      lieu('Place de la République et arènes', 'Céret', '66400'),
     ],
-    offers: {
-      '@type': 'Offer',
-      url: 'https://jazzentech.com/billetterie',
-      price: '15',
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
-      validFrom: '2026-01-01T00:00:00+01:00',
-    },
+    organizer: { '@id': 'https://jazzentech.com/#organization' },
   }
 
   // Site web (permet la recherche interne dans les résultats Google)

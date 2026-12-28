@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from 'next/font/google'
 import ConvexClerkProvider from '@/components/ConvexClerkProvider'
 import SiteShell from '@/components/SiteShell'
 import OrganizationSchema from '@/components/OrganizationSchema'
+import { EDITION } from '@/lib/edition'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
@@ -11,11 +12,11 @@ const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfa
 export const metadata: Metadata = {
   metadataBase: new URL('https://jazzentech.com'),
   title: {
-    template: '%s | Jazz en Tech 2026',
-    default: 'Jazz en Tech 2026 - Festival de Jazz | Céret & Saint-Génis-des-Fontaines',
+    template: '%s | Jazz en Tech 2027',
+    default: 'Jazz en Tech 2027 - Festival de Jazz | Céret & Saint-Génis-des-Fontaines',
   },
-  description: "Jazz en Tech, festival de jazz unique dans les Pyrénées-Orientales. Concerts exceptionnels à Céret et Saint-Génis-des-Fontaines. 11ème édition été 2026.",
-  keywords: ['festival jazz', 'Céret', 'Saint-Génis-des-Fontaines', 'Pyrénées-Orientales', 'concerts jazz', 'Jazz en Tech', 'été 2026'],
+  description: "Jazz en Tech, festival de jazz unique dans les Pyrénées-Orientales. Concerts exceptionnels à Céret et Saint-Génis-des-Fontaines. 12ème édition : du 24 au 26 juillet et du 3 au 7 août 2027.",
+  keywords: ['festival jazz', 'Céret', 'Saint-Génis-des-Fontaines', 'Pyrénées-Orientales', 'concerts jazz', 'Jazz en Tech', 'été 2027'],
   authors: [{ name: 'Jazz en Tech' }],
   creator: 'Jazz en Tech',
   publisher: 'Jazz en Tech',
@@ -31,16 +32,16 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   openGraph: {
-    title: 'Jazz en Tech 2026 - Festival de Jazz',
-    description: "11ème édition du festival Jazz en Tech dans les Pyrénées-Orientales",
+    title: 'Jazz en Tech 2027 - Festival de Jazz',
+    description: "12ème édition du festival Jazz en Tech dans les Pyrénées-Orientales",
     url: 'https://jazzentech.com',
     siteName: 'Jazz en Tech',
     images: [
       {
-        url: 'https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_1200/jazz_en_tech_ceret.jpg',
+        url: EDITION.affichePartage,
         width: 1200,
         height: 630,
-        alt: 'Jazz en Tech 2026',
+        alt: 'Jazz en Tech 2027',
       },
     ],
     locale: 'fr_FR',
@@ -48,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jazz en Tech 2026',
+    title: 'Jazz en Tech 2027',
     description: "Festival de Jazz - Pyrénées-Orientales",
-    images: ['https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_1200/jazz_en_tech_ceret.jpg'],
+    images: [EDITION.affichePartage],
   },
   robots: {
     index: true,

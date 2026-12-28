@@ -104,7 +104,7 @@ export default function Header() {
                   style={{ background: 'linear-gradient(45deg, #d4af37, #b87333)', color: '#1a1a1a', border: '2px solid #d4af37' }}
                 >
                   <Ticket className={`mr-2 ${isLandscape ? 'w-4 h-4' : 'w-5 h-5'}`} />
-                  <span>{isLandscape ? 'Billets' : 'Reserver mes billets'}</span>
+                  <span>{isLandscape ? 'Billets' : 'Billetterie'}</span>
                 </Link>
               </div>
             </div>
