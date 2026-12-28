@@ -74,14 +74,6 @@ export default function Home() {
                     width={400}
                     height={600}
                   />
-                  
-                  {/* Badge édition */}
-                  <div className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 md:-top-4 md:-right-4 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center font-bold shadow-xl" style={{ background: 'linear-gradient(45deg, #d4af37, #b87333)', color: '#1a1a1a' }}>
-                    <div className="text-center">
-                      <div className="text-xs sm:text-xs md:text-sm">12ème</div>
-                      <div className="text-xs sm:text-xs md:text-sm">édition</div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>

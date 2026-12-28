@@ -3,7 +3,9 @@
 // fichier à modifier l'an prochain (dates, affiche, lieux).
 
 // Nom du fichier de l'affiche dans Cloudinary (compte dpgfensnv).
-const AFFICHE = 'affiche_2027_pxel7r.png'
+// Le numéro après le « v » sert à contourner le cache : si l'image est remplacée
+// sous le même nom, l'augmenter de 1 pour que le site affiche la nouvelle.
+const AFFICHE = 'v1798455001/affiche_2027_pxel7r.png'
 const CLOUDINARY = 'https://res.cloudinary.com/dpgfensnv/image/upload'
 
 export const EDITION = {
