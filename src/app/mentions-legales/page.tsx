@@ -58,7 +58,7 @@ export default function MentionsLegales() {
               <div className="flex items-center space-x-2 mt-2">
                 <Phone className="w-4 h-4" style={{ color: "#d4af37" }} />
                 <span className="text-sm md:text-base" style={{ color: "#f7f3e9" }}>Téléphone : </span>
-                <span className="font-medium text-sm md:text-base" style={{ color: '#f7f3e9' }}>+33 6 37 58 18 86</span>
+                <span className="font-medium text-sm md:text-base" style={{ color: '#f7f3e9' }}>06 01 86 46 72</span>
               </div>
             </div>
           </section>
