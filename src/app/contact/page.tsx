@@ -1,6 +1,17 @@
 'use client'
 import { useState } from 'react'
-import { Mail, MapPin, Send, CheckCircle, AlertCircle, Ticket } from 'lucide-react'
+import { Mail, MapPin, Send, CheckCircle, AlertCircle, Ticket, Newspaper } from 'lucide-react'
+import SelectSombre from '@/components/SelectSombre'
+
+const SUJETS = [
+  { value: 'info', label: "Demande d'informations générales" },
+  { value: 'benevole', label: 'Devenir bénévole' },
+  { value: 'artiste', label: 'Proposition artistique' },
+  { value: 'partenariat', label: 'Partenariat / Sponsoring' },
+  { value: 'presse', label: 'Demande presse / Média' },
+  { value: 'technique', label: 'Support technique' },
+  { value: 'autre', label: 'Autre demande' },
+]
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -20,7 +31,7 @@ export default function Contact() {
   const MESSAGE_MAX_LENGTH = 1500
   const MESSAGE_MIN_LENGTH = 10
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
@@ -183,6 +194,24 @@ export default function Contact() {
                     06 01 86 46 72
                   </a>
                   <p className="text-sm text-stone-300 mt-1">Réservations, remboursements</p>
+                </div>
+              </div>
+
+              {/* Contact Presse */}
+              <div className="flex items-start space-x-4 p-6 rounded-xl shadow-sm hover:shadow-md" style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)' }}>
+                <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'rgba(212, 175, 55, 0.1)' }}>
+                  <Newspaper className="w-6 h-6" style={{ color: '#d4af37' }} aria-hidden="true" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-white mb-1">Contact presse</h3>
+                  <p className="text-white font-medium">Alain Baute</p>
+                  <p className="text-sm text-stone-300 mb-1">Directeur de la communication</p>
+                  <a href="tel:+33699538999" className="block text-stone-300 hover:opacity-80 transition-colors">
+                    06 99 53 89 99
+                  </a>
+                  <a href="mailto:bautealain1@gmail.com" className="block text-stone-300 hover:opacity-80 transition-colors">
+                    bautealain1@gmail.com
+                  </a>
                 </div>
               </div>
 
@@ -393,31 +422,25 @@ export default function Contact() {
                 {/* Sujet */}
                 <div>
                   <label 
+                    id="subject-label"
                     htmlFor="subject" 
                     className="block text-sm font-medium mb-2" 
                     style={{ color: '#f7f3e9' }}
                   >
                     Sujet <span aria-label="obligatoire" className="text-red-600">*</span>
                   </label>
-                  <select
+                  <SelectSombre
                     id="subject"
-                    name="subject"
-                    required
-                    aria-required="true"
-                    aria-describedby="subject-help"
+                    labelId="subject-label"
+                    describedBy="subject-help"
+                    placeholder="Choisissez un sujet"
+                    options={SUJETS}
                     value={formData.subject}
-                    onChange={handleChange}
-                    className="form-focus w-full px-3 md:px-4 py-2 md:py-3 rounded-lg transition-colors text-sm md:text-base text-white placeholder-stone-500" style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.3)' }}
-                  >
-                    <option value="">Choisissez un sujet</option>
-                    <option value="info">Demande d'informations générales</option>
-                    <option value="benevole">Devenir bénévole</option>
-                    <option value="artiste">Proposition artistique</option>
-                    <option value="partenariat">Partenariat / Sponsoring</option>
-                    <option value="presse">Demande presse / Média</option>
-                    <option value="technique">Support technique</option>
-                    <option value="autre">Autre demande</option>
-                  </select>
+                    onChange={(subject) => {
+                      setFormData((prev) => ({ ...prev, subject }))
+                      setValidationErrors([])
+                    }}
+                  />
                   <div id="subject-help" className="text-xs mt-1 text-stone-300">
                     Sélectionnez le sujet qui correspond le mieux à votre demande
                   </div>
