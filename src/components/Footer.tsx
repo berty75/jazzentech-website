@@ -2,7 +2,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Facebook, Instagram, Mail, Phone, MapPin, Ticket } from 'lucide-react'
+import { Facebook, Instagram, Mail, MapPin, Ticket } from 'lucide-react'
 import dynamic from 'next/dynamic'
 
 // Différé pour la même raison que DonorBar : le mur des donateurs est en bas
@@ -93,17 +93,6 @@ function Footer() {
                 >
                   contactjazzentech@gmail.com
                 </a>
-              </div>
-              
-              {/* Contact Général */}
-              <div className="flex items-center space-x-3">
-                <Phone size={16} style={{ color: '#d4af37' }} aria-hidden="true" />
-                <div className="text-sm" style={{ color: '#f7f3e9' }}>
-                  <span className="opacity-70">Contact : </span>
-                  <a href="tel:+33637581886" className="nav-link hover:opacity-80 transition-colors rounded">
-                    06 37 58 18 86
-                  </a>
-                </div>
               </div>
               
               {/* Contact Billetterie */}

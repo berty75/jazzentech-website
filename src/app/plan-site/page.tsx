@@ -16,7 +16,6 @@ import {
   Building,
   Calendar,
   MapPin,
-  Phone,
   Star,
   Ticket,
   Newspaper,
@@ -353,17 +352,6 @@ export default function PlanSite() {
                     style={{ color: '#f7f3e9' }}
                   >
                     contactjazzentech@gmail.com
-                  </a>
-                </div>
-                
-                <div className="flex items-center">
-                  <Phone className="w-4 h-4 mr-3" style={{ color: '#d4af37' }} />
-                  <a 
-                    href="tel:0608758767"
-                    className="font-medium hover:underline transition-colors text-sm md:text-base"
-                    style={{ color: '#f7f3e9' }}
-                  >
-                    06 08 75 87 67
                   </a>
                 </div>
                 

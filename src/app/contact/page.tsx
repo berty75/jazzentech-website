@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Ticket } from 'lucide-react'
+import { Mail, MapPin, Send, CheckCircle, AlertCircle, Ticket } from 'lucide-react'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -169,23 +169,6 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* Contact Général */}
-              <div className="flex items-start space-x-4 p-6 rounded-xl shadow-sm hover:shadow-md" style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)' }}>
-                <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'rgba(114, 47, 55, 0.1)' }}>
-                  <Phone className="w-6 h-6" style={{ color: '#f7f3e9' }} aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white mb-1">Contact général</h3>
-                  <a 
-                    href="tel:+33637581886" 
-                    className="text-white font-medium hover:opacity-80 transition-colors"
-                  >
-                    06 37 58 18 86
-                  </a>
-                  <p className="text-sm text-stone-300 mt-1">Musiciens, partenaires, presse</p>
-                </div>
-              </div>
-
               {/* Contact Billetterie */}
               <div className="flex items-start space-x-4 p-6 rounded-xl shadow-sm hover:shadow-md" style={{ backgroundColor: 'rgba(26, 26, 26, 0.5)', border: '1px solid rgba(212, 175, 55, 0.2)' }}>
                 <div className="flex-shrink-0 w-12 h-12 rounded-lg flex items-center justify-center" style={{ backgroundColor: 'rgba(212, 175, 55, 0.1)' }}>
@@ -293,7 +276,7 @@ export default function Contact() {
                           </div>
                         ) : (
                           <p className="text-red-400 text-sm md:text-base">
-                            Une erreur s'est produite. Veuillez réessayer ou nous contacter par téléphone.
+                            Une erreur s'est produite. Veuillez réessayer ou nous écrire à contactjazzentech@gmail.com.
                           </p>
                         )}
                       </div>

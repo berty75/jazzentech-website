@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const INFOS = [
   { titre: 'Combien de temps', lignes: ['De quelques heures à plusieurs jours'] },
   { titre: 'Où et quand', lignes: ['Saint-Génis, du 24 au 26 juillet', 'Céret, du 3 au 7 août'] },
-  { titre: 'Ce qui est offert', lignes: ["Les repas et l'accès aux concerts"] },
+  { titre: 'Ce qui est offert', lignes: ["L'accès aux concerts"] },
 ]
 
 const MISSIONS = [

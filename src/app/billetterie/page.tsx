@@ -2,7 +2,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import { Ticket, Music, Headphones } from 'lucide-react'
+import { Ticket, Headphones } from 'lucide-react'
 import DatesFestival from '@/components/DatesFestival'
 
 function CountdownTimer() {
@@ -75,17 +75,10 @@ export default function Billetterie() {
 
           <section className="rounded-2xl p-6" style={{ border: '1px solid rgba(212, 175, 55, 0.2)', backgroundColor: 'rgba(26, 26, 26, 0.3)' }}>
             <h3 className="font-bold mb-6 text-center text-lg text-white">🎧 Besoin d'aide ?</h3>
-            <div className="grid sm:grid-cols-2 gap-6 max-w-xl mx-auto">
-              <div className="text-center p-4 rounded-xl" style={{ backgroundColor: 'rgba(212, 175, 55, 0.1)' }}>
-                <Headphones className="w-8 h-8 mx-auto mb-2" style={{ color: '#d4af37' }} />
-                <p className="font-semibold text-white">Assistance billetterie</p>
-                <a href="mailto:billetterie@jazzentech.com" className="text-sm" style={{ color: '#d4af37' }}>billetterie@jazzentech.com</a>
-              </div>
-              <div className="text-center p-4 rounded-xl" style={{ backgroundColor: 'rgba(114, 47, 55, 0.2)' }}>
-                <Music className="w-8 h-8 mx-auto mb-2" style={{ color: '#d4af37' }} />
-                <p className="font-semibold text-white">Service client</p>
-                <p className="text-sm font-bold" style={{ color: '#d4af37' }}>+33 6 01 86 46 72</p>
-              </div>
+            <div className="max-w-xs mx-auto text-center p-4 rounded-xl" style={{ backgroundColor: 'rgba(114, 47, 55, 0.2)' }}>
+              <Headphones className="w-8 h-8 mx-auto mb-2" style={{ color: '#d4af37' }} />
+              <p className="font-semibold text-white">Service client</p>
+              <a href="tel:+33601864672" className="text-sm font-bold" style={{ color: '#d4af37' }}>06 01 86 46 72</a>
             </div>
           </section>
         </div>

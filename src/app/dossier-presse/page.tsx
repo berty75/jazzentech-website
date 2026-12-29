@@ -424,15 +424,15 @@ const coupuresPresse = [
                 >
                   <Users className="w-6 h-6" style={{ color: '#f7f3e9' }} />
                 </div>
-                <p className="font-semibold text-sm md:text-base mb-1" style={{ color: '#f7f3e9' }}>Alain Brunet</p>
-                <p className="text-xs md:text-sm text-stone-300 mb-3">Président de Jazz en Tech</p>
+                <p className="font-semibold text-sm md:text-base mb-1" style={{ color: '#f7f3e9' }}>Alain Baute</p>
+                <p className="text-xs md:text-sm text-stone-300 mb-3">Directeur de la communication</p>
                 <a 
-                  href="mailto:contactjazzentech@gmail.com" 
+                  href="mailto:bautealain1@gmail.com" 
                   className="inline-flex items-center text-xs md:text-sm hover:underline"
                   style={{ color: '#f7f3e9' }}
                 >
                   <Mail className="w-4 h-4 mr-1" />
-                  contactjazzentech@gmail.com
+                  bautealain1@gmail.com
                 </a>
               </div>
               
@@ -446,11 +446,11 @@ const coupuresPresse = [
                 <p className="font-semibold text-sm md:text-base mb-1" style={{ color: '#f7f3e9' }}>Téléphone</p>
                 <p className="text-xs md:text-sm text-stone-300 mb-3">Contact direct</p>
                 <a 
-                  href="tel:0608758767"
+                  href="tel:+33699538999"
                   className="text-sm md:text-base font-medium"
                   style={{ color: '#f7f3e9' }}
                 >
-                  06 08 75 87 67
+                  06 99 53 89 99
                 </a>
               </div>
             </div>

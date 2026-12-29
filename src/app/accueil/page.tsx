@@ -5,7 +5,7 @@
 import React from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Calendar, MapPin, Music, Users, Star } from 'lucide-react'
+import { MapPin, Music } from 'lucide-react'
 import DatesFestival from '@/components/DatesFestival'
 import TitreSwing from '@/components/TitreSwing'
 import { EDITION } from '@/lib/edition'
@@ -96,6 +96,42 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Mot du Président : ses mots exacts, la lettre entière est sur sa page */}
+          <section className="py-12 md:py-16" aria-labelledby="president-heading">
+            <div className="max-w-5xl mx-auto px-4">
+              <div
+                className="rounded-2xl p-6 md:p-10 flex flex-col sm:flex-row items-center gap-6 md:gap-10 text-center sm:text-left"
+                style={{ border: '1px solid rgba(212, 175, 55, 0.3)', backgroundColor: 'rgba(26, 26, 26, 0.5)' }}
+              >
+                <Image
+                  src="https://res.cloudinary.com/dpgfensnv/image/upload/f_auto,q_auto,w_800/alain-brunet_president.jpg"
+                  alt="Alain Brunet, Président de Jazz en Tech"
+                  width={176}
+                  height={176}
+                  className="w-36 h-36 md:w-44 md:h-44 shrink-0 object-cover rounded-2xl"
+                />
+                <div>
+                  <h2 id="president-heading" className="text-2xl md:text-3xl font-bold text-white mb-3">
+                    Les vœux du Président
+                  </h2>
+                  <p className="text-base md:text-lg leading-relaxed mb-2" style={{ color: '#f7f3e9' }}>
+                    « Toute l’équipe de votre festival se joint à moi pour vous souhaiter une heureuse année 2027. »
+                  </p>
+                  <p className="text-sm md:text-base font-semibold mb-5" style={{ color: '#d4af37' }}>
+                    Alain Brunet
+                  </p>
+                  <Link
+                    href="/mot-du-president"
+                    className="inline-block px-6 py-3 rounded-xl font-bold text-sm sm:text-base transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: '#d4af37', color: '#1a1a1a' }}
+                  >
+                    Lire le mot du Président
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* Section concerts gratuits */}
           <section className="py-12 md:py-16" aria-labelledby="gratuits-heading">
             <div className="max-w-5xl mx-auto px-4">
@@ -128,71 +164,6 @@ export default function Home() {
                   <MapPin className="w-5 h-5" />
                   Voir les concerts gratuits
                 </Link>
-              </div>
-            </div>
-          </section>
-
-          {/* Section À propos */}
-          <section className="py-12 md:py-16 relative overflow-hidden" aria-labelledby="about-heading">
-            <div className="absolute inset-0 opacity-10" aria-hidden="true">
-              <div className="absolute top-10 left-10 w-20 h-20 md:w-32 md:h-32 border-2 rounded-full animate-spin-slow" style={{ borderColor: '#d4af37' }}></div>
-              <div className="absolute bottom-20 right-20 w-16 h-16 md:w-24 md:h-24 border-2 rounded-full animate-spin-slow delay-1000" style={{ borderColor: '#b87333' }}></div>
-              <div className="absolute top-1/2 right-10 w-12 h-12 md:w-20 md:h-20 border-2 rounded-full animate-spin-slow delay-500" style={{ borderColor: '#d4af37' }}></div>
-            </div>
-
-            <div className="container mx-auto px-4 relative z-10">
-              <div className="grid md:grid-cols-2 gap-8 md:gap-16 items-center">
-                <div>
-                  <h2 id="about-heading" className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 md:mb-6 text-white">
-                    Un festival <span style={{ color: '#d4af37' }}>unique</span>
-                  </h2>
-                  <p className="text-sm sm:text-base md:text-lg leading-relaxed mb-6 md:mb-8" style={{ color: '#f7f3e9' }}>
-                    Une expérience musicale immersive qui repousse les frontières de l&#39;art.
-                  </p>
-                  <Link 
-                    href="/mot-du-president"
-                    className="inline-flex items-center font-semibold group transition-colors hover:opacity-80 text-sm sm:text-base"
-                    style={{ color: '#d4af37' }}
-                    aria-label="Découvrir la vision du festival Jazz en Tech"
-                  >
-                    Découvrir notre vision 
-                    <span className="ml-2 transform group-hover:translate-x-2 transition-transform" aria-hidden="true">→</span>
-                  </Link>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto">
-                  <div className="text-center">
-                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3 shadow-lg mx-auto" style={{ backgroundColor: 'rgba(26, 26, 26, 0.6)', border: '1px solid rgba(212, 175, 55, 0.3)' }}>
-                      <Music className="w-8 h-8" style={{ color: '#d4af37' }} aria-hidden="true" />
-                    </div>
-                    <div className="text-sm font-bold text-white">Artistes</div>
-                    <div className="text-xs" style={{ color: '#d4af37' }}>Exceptionnels</div>
-                  </div>
-                  
-                  <div className="text-center">
-                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3 shadow-lg mx-auto" style={{ backgroundColor: 'rgba(114, 47, 55, 0.6)', border: '1px solid rgba(212, 175, 55, 0.3)' }}>
-                      <Users className="w-8 h-8 text-white" aria-hidden="true" />
-                    </div>
-                    <div className="text-sm font-bold text-white">Public</div>
-                    <div className="text-xs" style={{ color: '#d4af37' }}>Passionné</div>
-                  </div>
-                  
-                  <div className="text-center">
-                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3 shadow-lg mx-auto" style={{ backgroundColor: '#d4af37' }}>
-                      <Star className="w-8 h-8" style={{ color: '#1a1a1a' }} aria-hidden="true" />
-                    </div>
-                    <div className="text-sm font-bold text-white">Expérience</div>
-                    <div className="text-xs" style={{ color: '#d4af37' }}>Unique</div>
-                  </div>
-                  
-                  <div className="text-center">
-                    <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-3 shadow-lg mx-auto" style={{ backgroundColor: '#b87333' }}>
-                      <Calendar className="w-8 h-8 text-white" aria-hidden="true" />
-                    </div>
-                    <div className="text-sm font-bold text-white">Événements</div>
-                    <div className="text-xs" style={{ color: '#d4af37' }}>Inoubliables</div>
-                  </div>
-                </div>
               </div>
             </div>
           </section>
