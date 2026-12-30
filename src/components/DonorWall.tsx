@@ -4,6 +4,7 @@
 import { useQuery } from 'convex/react'
 import { api } from '../../convex/_generated/api'
 import { Heart } from 'lucide-react'
+import { avecAjouts } from '@/lib/soutiens'
 
 const palierLabel: Record<string, string> = {
   'grand-mecene': 'Grand Mécène',
@@ -11,9 +12,11 @@ const palierLabel: Record<string, string> = {
 }
 
 export default function DonorWall() {
-  const donors = useQuery(api.donations.listPublicDonors)
+  const enLigne = useQuery(api.donations.listPublicDonors)
 
-  if (!donors || donors.length === 0) return null
+  if (!enLigne) return null
+  const donors = avecAjouts(enLigne)
+  if (donors.length === 0) return null
 
   return (
     <div className="mt-8 pt-6" style={{ borderTop: '1px solid rgba(212, 175, 55, 0.2)' }}>

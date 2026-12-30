@@ -4,11 +4,14 @@
 import { useQuery } from 'convex/react'
 import { api } from '../../convex/_generated/api'
 import { Heart } from 'lucide-react'
+import { avecAjouts } from '@/lib/soutiens'
 
 export default function DonorBar() {
-  const donors = useQuery(api.donations.listPublicDonors)
+  const enLigne = useQuery(api.donations.listPublicDonors)
 
-  if (!donors || donors.length === 0) return null
+  if (!enLigne) return null
+  const donors = avecAjouts(enLigne)
+  if (donors.length === 0) return null
 
   // Répéter suffisamment pour remplir l'écran sans doublon visible
   const repeatCount = Math.max(Math.ceil(20 / donors.length), 4)
